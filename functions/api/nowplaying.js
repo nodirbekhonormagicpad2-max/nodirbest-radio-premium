@@ -1,6 +1,8 @@
-
 const STATION_API =
   'https://artemis.streamerr.co/api/nowplaying/nodirbest_radio';
+
+const DEFAULT_COVER =
+  'https://nodirbestradio.com/images/cover.jpg';
 
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), {
@@ -22,7 +24,7 @@ async function artwork(artist, title) {
   try {
     const url =
       'https://itunes.apple.com/search?term=' +
-      encodeURIComponent(artist + ' ' + title) +
+      encodeURIComponent(`${artist} ${title}`) +
       '&entity=song&limit=20';
 
     const r = await fetch(url, {
@@ -32,6 +34,7 @@ async function artwork(artist, title) {
     if (!r.ok) return null;
 
     const data = await r.json();
+
     const a = normalize(artist);
     const t = normalize(title);
 
@@ -39,10 +42,13 @@ async function artwork(artist, title) {
       const xa = normalize(x.artistName);
       const xt = normalize(x.trackName);
 
-      return x.artworkUrl100 &&
-        xa && xt &&
+      return (
+        x.artworkUrl100 &&
+        xa &&
+        xt &&
         (xa === a || xa.includes(a) || a.includes(xa)) &&
-        (xt === t || xt.includes(t) || t.includes(xt));
+        (xt === t || xt.includes(t) || t.includes(xt))
+      );
     });
 
     return match
@@ -51,10 +57,19 @@ async function artwork(artist, title) {
           '600x600bb'
         )
       : null;
-
   } catch {
     return null;
   }
+}
+
+function extractArt(song) {
+  return (
+    song?.art ||
+    song?.artwork ||
+    song?.image ||
+    song?.cover ||
+    null
+  );
 }
 
 export async function onRequestGet() {
@@ -67,25 +82,22 @@ export async function onRequestGet() {
     });
 
     if (!r.ok) {
-      throw Error('Station API HTTP ' + r.status);
+      throw new Error(`Station API HTTP ${r.status}`);
     }
 
     const d = await r.json();
 
-    // NOW PLAYING
     const current = d.now_playing?.song || {};
 
     const artist = current.artist || '';
     const song = current.title || '';
 
-    // UP NEXT
     const next = d.playing_next?.song || null;
 
     const nextArtist = next?.artist || '';
     const nextTitle = next?.title || '';
 
-    // Fetch artwork for both tracks
-    const [currentImage, nextImage] =
+    const [itunesCurrent, itunesNext] =
       await Promise.all([
         artwork(artist, song),
         next
@@ -93,11 +105,21 @@ export async function onRequestGet() {
           : Promise.resolve(null)
       ]);
 
+    const currentCover =
+      itunesCurrent ||
+      extractArt(current) ||
+      DEFAULT_COVER;
+
+    const nextCover =
+      itunesNext ||
+      extractArt(next) ||
+      DEFAULT_COVER;
+
     return json({
       artist,
       song,
 
-      image: currentImage || current.art || null,
+      image: currentCover,
 
       playedAt:
         d.now_playing?.played_at || null,
@@ -108,12 +130,11 @@ export async function onRequestGet() {
       isOnline:
         d.is_online ?? null,
 
-      // NEXT SONG INFORMATION
       next_song: next
         ? {
             title: nextTitle,
             artist: nextArtist,
-            image: nextImage || next.art || null
+            image: nextCover
           }
         : null
     });
@@ -122,11 +143,16 @@ export async function onRequestGet() {
     return json({
       artist: null,
       song: null,
-      image: null,
+      image: DEFAULT_COVER,
       playedAt: null,
       duration: null,
       isOnline: null,
-      next_song: null
-    }, 503);
+      next_song: {
+        title: 'Coming up soon',
+        artist: 'Stay tuned',
+        image: DEFAULT_COVER
+      },
+      error: e.message
+    });
   }
 }

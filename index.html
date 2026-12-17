@@ -170,9 +170,80 @@ $('art').addEventListener('error',()=>{if($('art').src!==fallback){$('art').src=
 $('refresh').addEventListener('click',update);
 if('mediaSession'in navigator){navigator.mediaSession.setActionHandler('play',()=>audio.play().catch(()=>{}));navigator.mediaSession.setActionHandler('pause',()=>audio.pause())}
 update();setInterval(update,15000);setInterval(tick,1000);
-$('songRequestForm').addEventListener('submit',async e=>{e.preventDefault();const submit=$('requestSubmit'),message=$('requestMessage');submit.disabled=true;message.textContent='Sending your request…';const fd=new FormData(e.currentTarget);try{const res=await fetch('/api/request-song',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({artist:fd.get('artist'),song:fd.get('song'),website:fd.get('website')})});const type=res.headers.get('content-type')||'',body=await res.text();if(!type.toLowerCase().includes('application/json'))throw Error(`API error: HTTP ${res.status}. Server returned HTML instead of JSON.`);let data;try{data=JSON.parse(body)}catch{throw Error(`API returned invalid JSON (HTTP ${res.status}).`)}if(!res.ok){if(res.status===429&&data.retryAfter)throw Error(`Please try again in ${Math.ceil(data.retryAfter/60)} minutes.`);throw Error(data.error||'Request could not be sent.')}message.textContent='✅ Thank you! Your song request has been sent.';e.currentTarget.reset()}catch(err){message.textContent='⚠️ '+err.message}finally{submit.disabled=false}});
+
+// Song request form: keep a direct reference to the form before awaiting fetch.
+// event.currentTarget is only guaranteed during the event callback, so using it
+// after await can cause the "Cannot read properties of null (reading 'reset')" error.
+$('songRequestForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    const submit = $('requestSubmit');
+    const message = $('requestMessage');
+
+    if (!form || !submit || !message) {
+        console.error('Song request form elements are missing.');
+        return;
+    }
+
+    submit.disabled = true;
+    message.style.color = '#b9ffdc';
+    message.textContent = 'Sending your request…';
+
+    const fd = new FormData(form);
+
+    try {
+        const res = await fetch('/api/request-song', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                artist: fd.get('artist'),
+                song: fd.get('song'),
+                website: fd.get('website')
+            })
+        });
+
+        const type = res.headers.get('content-type') || '';
+        const body = await res.text();
+
+        if (!type.toLowerCase().includes('application/json')) {
+            throw new Error(`API error: HTTP ${res.status}. Server returned HTML instead of JSON.`);
+        }
+
+        let data;
+        try {
+            data = JSON.parse(body);
+        } catch {
+            throw new Error(`API returned invalid JSON (HTTP ${res.status}).`);
+        }
+
+        if (!res.ok) {
+            if (res.status === 429 && data.retryAfter) {
+                throw new Error(`Please try again in ${Math.ceil(data.retryAfter / 60)} minutes.`);
+            }
+            throw new Error(data.error || 'Request could not be sent.');
+        }
+
+        message.style.color = '#b9ffdc';
+        message.textContent = '✅ Thank you! Your song request has been sent.';
+        form.reset();
+
+    } catch (err) {
+        console.error('Song request error:', err);
+        message.style.color = '#ffb4b4';
+        message.textContent = '⚠️ ' + (err && err.message ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+        submit.disabled = false;
+    }
+});
 </script>
-<script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(console.warn));</script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js").catch(console.warn);
+    });
+}
+</script>
 </body>
 </html>
 <!-- Redeploy NodirBest Radio -->

@@ -16,8 +16,10 @@
 :root{color-scheme:dark;--green:#1bea9c;--white:#f8f9ff}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#080c16}
+html{width:100%;min-height:100%;background:#080c16}
 body{min-height:100dvh;color:var(--white);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
-button,input{font:inherit}button{cursor:pointer}
+button,input{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible{outline:3px solid #b48cff;outline-offset:3px}
 .backdrop{position:fixed;inset:-45px;z-index:-3;background:#0b1220 center/cover no-repeat;filter:blur(55px) brightness(.42) saturate(1.35);transform:scale(1.1)}
 .veil{position:fixed;inset:0;z-index:-2;background:linear-gradient(110deg,rgba(1,11,17,.91),rgba(11,13,31,.56) 55%,rgba(19,11,44,.79)),radial-gradient(circle at 75% 80%,rgba(105,49,186,.24),transparent 55%)}
@@ -69,6 +71,38 @@ button:focus-visible,input:focus-visible{outline:3px solid #b48cff;outline-offse
 .request-message{min-height:18px;margin-top:7px;font-size:13px;color:#b9ffdc}
 .request-honeypot{position:absolute!important;left:-9999px!important;opacity:0!important;pointer-events:none!important}
 .footer{text-align:center;font-size:11px;color:#b6c1d4;padding:10px 0 0}
+
+/* Fullscreen control: user-initiated because TV browsers restrict automatic fullscreen. */
+.tv-fullscreen{position:fixed;top:20px;right:24px;z-index:10000;padding:12px 18px;border:1px solid #70dfff88;border-radius:13px;color:#fff;background:linear-gradient(120deg,#164baf,#7544cf);font-size:clamp(12px,1vw,17px);font-weight:800;box-shadow:0 5px 25px #0008}
+.tv-fullscreen:hover{filter:brightness(1.15)}
+.tv-fullscreen:focus-visible,button:focus-visible{outline:4px solid #1bea9c;outline-offset:5px}
+
+/* Large displays and 4K TVs */
+@media screen and (min-width:1600px){
+ .main{min-height:100dvh;padding:3vh 4vw 2vh;justify-content:center}
+ .desktop-brand{font-size:clamp(48px,3.2vw,90px);margin-bottom:2vh;letter-spacing:-2px}
+ .player{width:min(94vw,1900px);max-width:1900px;grid-template-columns:minmax(0,44%) minmax(0,56%);gap:clamp(28px,2.5vw,65px);padding:clamp(25px,2.2vw,55px);border-radius:35px}
+ .art{width:100%;max-height:none;border-radius:25px}
+ .details{padding:20px}
+ .eyebrow{font-size:clamp(15px,1vw,23px)}
+ .track{font-size:clamp(42px,3vw,78px);line-height:1.15}
+ .artist{font-size:clamp(24px,1.6vw,38px)}
+ .progress{margin-top:40px}.rail{height:9px}
+ .controls{gap:45px;margin:35px 0}
+ .play{width:105px;height:105px}.play svg{width:45px;height:45px}
+ .icon-btn svg{width:34px;height:34px}
+ .bottom{padding:20px 25px}.volume{height:25px}
+ .status{font-size:17px}
+ .up-next{padding:18px;margin-top:22px}
+ .next-cover{width:75px;height:75px}
+ .next-title{font-size:21px}.next-artist{font-size:17px}
+ .song-request{width:min(94vw,1900px);margin-top:22px;padding:22px 30px}
+ .song-request summary{font-size:23px}.song-request p{font-size:17px}
+ .request-fields input,.request-fields button{padding:17px 20px;font-size:17px}
+ .footer{font-size:15px;padding-top:16px}
+}
+
+/* Existing compact desktop layout */
 @media(min-width:701px) and (max-height:800px){
  .main{padding-top:12px;padding-bottom:8px}
  .desktop-brand{font-size:clamp(28px,2.7vw,38px);margin-bottom:12px}
@@ -107,12 +141,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #b48cff;outline-offse
  .request-fields{grid-template-columns:1fr;gap:10px}
  .request-fields input{padding:11px 12px}.request-fields button{padding:12px}
  .footer{padding:7px 0 12px}
+ .tv-fullscreen{top:10px;right:10px;padding:8px 11px;font-size:11px}
 }
 @media(max-width:380px){.main{padding-left:10px;padding-right:10px}.header-live{font-size:9px;padding:8px}.header-actions{gap:5px}.controls{gap:20px}.player{padding:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<button class="tv-fullscreen" id="tvFullscreen" type="button" aria-label="Enter fullscreen">⛶ FULL SCREEN</button>
 <div id="bg" class="backdrop"></div><div class="veil"></div>
 <div class="app"><main class="main">
  <div class="desktop-brand"><span>Nodir</span><span class="brand-best">Best</span><span class="brand-radio"> RADIO</span></div>
@@ -154,6 +190,7 @@ let songStart=0,songDuration=0,trackKey='';
 const RADIO_API='https://artemis.streamerr.co/api/nowplaying/nodirbest_radio';
 const fallback='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#152b44"/><stop offset="1" stop-color="#6d2e85"/></linearGradient></defs><rect width="800" height="800" fill="url(#g)"/><text x="400" y="355" text-anchor="middle" font-family="Arial" font-size="60" fill="#fff" font-weight="bold">NodirBest</text><text x="400" y="425" text-anchor="middle" font-family="Arial" font-size="55" fill="#fff">RADIO</text><text x="400" y="510" text-anchor="middle" font-family="Arial" font-size="24" fill="#ded3ee">THE BEST MUSIC, ALL THE TIME</text></svg>');
 $('art').src=fallback;$('nextCover').src=fallback;
+
 function setPlayState(){const playing=!audio.paused;play.setAttribute('aria-label',playing?'Pause live radio':'Play live radio');$('playIcon').innerHTML=playing?'<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>':'<path d="M8 5v14l11-7z"/>';if('mediaSession'in navigator)navigator.mediaSession.playbackState=playing?'playing':'paused'}
 function setStatus(t){$('status').textContent=t}
 play.addEventListener('click',async()=>{if(!audio.paused){audio.pause();setStatus('Paused');return}setStatus('Connecting to live radio…');try{await audio.play();setStatus('You are listening live')}catch(e){setStatus('Playback could not start. Please try again.')}});
@@ -171,78 +208,49 @@ $('refresh').addEventListener('click',update);
 if('mediaSession'in navigator){navigator.mediaSession.setActionHandler('play',()=>audio.play().catch(()=>{}));navigator.mediaSession.setActionHandler('pause',()=>audio.pause())}
 update();setInterval(update,15000);setInterval(tick,1000);
 
-// Song request form: keep a direct reference to the form before awaiting fetch.
-// event.currentTarget is only guaranteed during the event callback, so using it
-// after await can cause the "Cannot read properties of null (reading 'reset')" error.
-$('songRequestForm').addEventListener('submit', async e => {
-    e.preventDefault();
+/* Fullscreen: must be triggered by a real click/remote activation. */
+const fullscreenButton=$('tvFullscreen');
+async function toggleTVFullscreen(){
+ try{
+  if(!document.fullscreenElement){
+   const target=document.documentElement;
+   if(target.requestFullscreen) await target.requestFullscreen();
+   else {setStatus('Fullscreen is not supported by this TV browser.');return;}
+  }else{
+   await document.exitFullscreen();
+  }
+ }catch(error){
+  console.warn('Fullscreen is not available:',error);
+  setStatus('Use the TV browser menu to enable full screen if needed.');
+ }
+}
+fullscreenButton.addEventListener('click',toggleTVFullscreen);
+document.addEventListener('fullscreenchange',()=>{
+ fullscreenButton.textContent=document.fullscreenElement?'⛶ EXIT FULL SCREEN':'⛶ FULL SCREEN';
+ fullscreenButton.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen');
+});
 
-    const form = e.currentTarget;
-    const submit = $('requestSubmit');
-    const message = $('requestMessage');
-
-    if (!form || !submit || !message) {
-        console.error('Song request form elements are missing.');
-        return;
-    }
-
-    submit.disabled = true;
-    message.style.color = '#b9ffdc';
-    message.textContent = 'Sending your request…';
-
-    const fd = new FormData(form);
-
-    try {
-        const res = await fetch('/api/request-song', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                artist: fd.get('artist'),
-                song: fd.get('song'),
-                website: fd.get('website')
-            })
-        });
-
-        const type = res.headers.get('content-type') || '';
-        const body = await res.text();
-
-        if (!type.toLowerCase().includes('application/json')) {
-            throw new Error(`API error: HTTP ${res.status}. Server returned HTML instead of JSON.`);
-        }
-
-        let data;
-        try {
-            data = JSON.parse(body);
-        } catch {
-            throw new Error(`API returned invalid JSON (HTTP ${res.status}).`);
-        }
-
-        if (!res.ok) {
-            if (res.status === 429 && data.retryAfter) {
-                throw new Error(`Please try again in ${Math.ceil(data.retryAfter / 60)} minutes.`);
-            }
-            throw new Error(data.error || 'Request could not be sent.');
-        }
-
-        message.style.color = '#b9ffdc';
-        message.textContent = '✅ Thank you! Your song request has been sent.';
-        form.reset();
-
-    } catch (err) {
-        console.error('Song request error:', err);
-        message.style.color = '#ffb4b4';
-        message.textContent = '⚠️ ' + (err && err.message ? err.message : 'Something went wrong. Please try again.');
-    } finally {
-        submit.disabled = false;
-    }
+// Song request form
+$('songRequestForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.currentTarget,submit=$('requestSubmit'),message=$('requestMessage');
+ if(!form||!submit||!message){console.error('Song request form elements are missing.');return}
+ submit.disabled=true;message.style.color='#b9ffdc';message.textContent='Sending your request…';
+ const fd=new FormData(form);
+ try{
+  const res=await fetch('/api/request-song',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({artist:fd.get('artist'),song:fd.get('song'),website:fd.get('website')})});
+  const type=res.headers.get('content-type')||'',body=await res.text();
+  if(!type.toLowerCase().includes('application/json'))throw new Error(`API error: HTTP ${res.status}. Server returned HTML instead of JSON.`);
+  let data;try{data=JSON.parse(body)}catch{throw new Error(`API returned invalid JSON (HTTP ${res.status}).`)}
+  if(!res.ok){if(res.status===429&&data.retryAfter)throw new Error(`Please try again in ${Math.ceil(data.retryAfter/60)} minutes.`);throw new Error(data.error||'Request could not be sent.')}
+  message.style.color='#b9ffdc';message.textContent='✅ Thank you! Your song request has been sent.';form.reset();
+ }catch(err){
+  console.error('Song request error:',err);message.style.color='#ffb4b4';message.textContent='⚠️ '+(err&&err.message?err.message:'Something went wrong. Please try again.');
+ }finally{submit.disabled=false}
 });
 </script>
 <script>
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/service-worker.js").catch(console.warn);
-    });
-}
+if("serviceWorker"in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("/service-worker.js").catch(console.warn)})}
 </script>
 </body>
 </html>

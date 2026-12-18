@@ -59,21 +59,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .next-info{flex:1;min-width:0}.next-label{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:5px}
 .next-title{font-size:15px;font-weight:700;overflow-wrap:anywhere}.next-artist{margin-top:4px;color:#b6c1d4;font-size:13px;overflow-wrap:anywhere}
 
-/* Smart Audio Engine controls */
-.audio-engine{width:min(100%,1500px);margin:14px auto 0;padding:16px 20px;border:1px solid #ffffff30;border-radius:19px;background:linear-gradient(120deg,#1d293b94,#2821449a);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.engine-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.engine-title{display:flex;align-items:center;gap:10px;font-weight:850;font-size:clamp(15px,1.3vw,20px)}
-.engine-title .engine-dot{width:9px;height:9px;border-radius:50%;background:#8290a8;box-shadow:0 0 0 4px #8290a822}
-.audio-engine.active .engine-dot{background:var(--green);box-shadow:0 0 14px #1bea9c99}
-.engine-toggle{border:1px solid #ffffff35;border-radius:999px;padding:9px 16px;background:#ffffff12;color:#fff;font-size:13px;font-weight:800}
-.audio-engine.active .engine-toggle{background:#0d815b55;border-color:#1bea9c88}
-.engine-controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(180px,1fr);gap:16px;align-items:center;margin-top:14px}
-.preset-wrap{display:flex;gap:8px;flex-wrap:wrap}
-.preset{border:1px solid #ffffff25;border-radius:999px;padding:9px 13px;background:#ffffff0c;color:#dce4f5;font-size:12px;font-weight:750}
-.preset[aria-pressed="true"]{border-color:#1bea9c;background:#1bea9c1c;color:#baffdf}
-.intensity-wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;color:#cbd4e5;font-size:12px}
-.intensity-wrap input{width:100%;accent-color:var(--green)}
-.engine-note{margin-top:10px;color:#aebbd0;font-size:11px;line-height:1.5}
 .footer{text-align:center;font-size:11px;color:#b6c1d4;padding:12px 0 0}
 @media screen and (min-width:1600px){
  .main{padding:3vh 4vw}
@@ -90,9 +75,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  .bottom{padding:20px 25px}.volume{height:25px}
  .status{font-size:17px}.up-next{padding:18px;margin-top:22px}
  .next-cover{width:75px;height:75px}.next-title{font-size:21px}.next-artist{font-size:17px}
- .audio-engine{padding:22px 30px;margin-top:20px}
- .engine-title{font-size:23px}.preset{font-size:15px;padding:12px 18px}
- .engine-note{font-size:14px}
 }
 @media(min-width:701px) and (max-height:800px){
  .main{padding-top:12px;padding-bottom:8px}
@@ -102,8 +84,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  .details{padding:8px 12px}.track{font-size:clamp(25px,2.6vw,36px);margin-top:12px}
  .progress{margin-top:17px}.controls{margin:15px 0}.play{width:65px;height:65px}
  .up-next{margin-top:10px;padding:9px}.next-cover{width:47px;height:47px}
- .audio-engine{margin-top:9px;padding:10px 15px}
- .engine-controls{margin-top:8px}.engine-note{margin-top:6px}
 }
 @media(max-width:700px){
  .main{padding:0 16px 18px;min-height:100dvh;justify-content:flex-start}
@@ -121,13 +101,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  .progress{margin-top:22px}.controls{margin:16px 0 18px;gap:28px}
  .play{width:67px;height:67px}.bottom{padding:13px 16px}
  .status{margin-top:12px}.up-next{margin-top:12px;padding:11px}
- .audio-engine{width:min(100%,500px);margin:13px auto 0;padding:14px;border-radius:16px}
- .engine-head{align-items:flex-start}.engine-title{font-size:15px}
- .engine-controls{grid-template-columns:1fr;gap:13px;margin-top:12px}
- .preset-wrap{display:grid;grid-template-columns:1fr 1fr}
- .preset{padding:11px 8px;font-size:11px}
- .intensity-wrap{font-size:11px}
- .engine-note{font-size:10px}
  .footer{padding:9px 0 12px}
 }
 @media(max-width:380px){.main{padding-left:10px;padding-right:10px}.controls{gap:20px}.player{padding:10px}}
@@ -158,26 +131,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   </div>
  </section></div>
 
- <section class="audio-engine" id="audioEngine" aria-label="Smart Audio Engine">
-  <div class="engine-head">
-   <div class="engine-title"><span class="engine-dot"></span><span>SMART AUDIO ENGINE</span></div>
-   <button class="engine-toggle" id="engineToggle" type="button" aria-pressed="false">ENGINE OFF</button>
-  </div>
-  <div class="engine-controls">
-   <div class="preset-wrap" role="group" aria-label="Audio presets">
-    <button class="preset" type="button" data-preset="hifi" aria-pressed="true">HI-FI</button>
-    <button class="preset" type="button" data-preset="bass" aria-pressed="false">DEEP BASS</button>
-    <button class="preset" type="button" data-preset="voice" aria-pressed="false">CLEAR VOICE</button>
-    <button class="preset" type="button" data-preset="balanced" aria-pressed="false">BALANCED</button>
-   </div>
-   <label class="intensity-wrap"><span>Intensity</span><input id="intensity" type="range" min="0" max="100" value="55"><strong id="intensityValue">55%</strong></label>
-  </div>
-  <p class="engine-note" id="engineNote">Optional browser-based sound processing. Start playback, then turn the engine on. Actual Dolby Atmos requires an Atmos-encoded audio source and a compatible delivery chain.</p>
- </section>
  <footer class="footer">NodirBest Radio · The best music, all the time!</footer>
 </main></div>
 
-<audio id="audio" preload="none" crossorigin="anonymous" src="https://artemis.streamerr.co/listen/nodirbest_radio/radio.mp3"></audio>
+<audio id="audio" preload="none" src="https://artemis.streamerr.co/listen/nodirbest_radio/radio.mp3"></audio>
 <script>
 const $=id=>document.getElementById(id),audio=$('audio'),play=$('play');
 let songStart=0,songDuration=0,trackKey='';
@@ -189,7 +146,7 @@ function setPlayState(){const playing=!audio.paused;play.setAttribute('aria-labe
 function setStatus(t){$('status').textContent=t}
 play.addEventListener('click',async()=>{if(!audio.paused){audio.pause();setStatus('Paused');return}setStatus('Connecting to live radio…');try{await audio.play();setStatus('You are listening live')}catch(e){setStatus('Playback could not start. Please try again.')}});
 audio.volume=.75;
-$('volume').addEventListener('input',e=>{const v=Number(e.target.value)/100;if(audioEngine&&audioEngine.ready&&audioEngine.enabled)audioEngine.master.gain.setTargetAtTime(v,audioEngine.ctx.currentTime,.025);else audio.volume=v});
+$('volume').addEventListener('input',e=>{audio.volume=Number(e.target.value)/100});
 audio.addEventListener('play',setPlayState);audio.addEventListener('pause',setPlayState);audio.addEventListener('playing',()=>setStatus('You are listening live'));audio.addEventListener('waiting',()=>setStatus('Buffering live radio…'));audio.addEventListener('error',()=>setStatus('Stream unavailable. Please try again later.'));
 async function share(){const url=location.href;try{if(navigator.share)await navigator.share({title:'NodirBest Radio',text:'Listen live to NodirBest Radio',url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);setStatus('Link copied!')}else setStatus('Share this page: '+url)}catch(e){if(e.name!=='AbortError')setStatus('Unable to share right now')}}
 $('shareControl').addEventListener('click',share);
@@ -201,71 +158,6 @@ async function update(){try{const response=await fetch(RADIO_API,{cache:'no-stor
 $('art').addEventListener('error',()=>{if($('art').src!==fallback){$('art').src=fallback;$('artBrand').style.display='block'}});
 $('refresh').addEventListener('click',update);
 if('mediaSession'in navigator){navigator.mediaSession.setActionHandler('play',()=>audio.play().catch(()=>{}));navigator.mediaSession.setActionHandler('pause',()=>audio.pause())}
-
-/* Smart Audio Engine: client-side EQ and gentle dynamics processing.
-   Cross-origin stream hosting must send Access-Control-Allow-Origin for Web Audio processing. */
-const audioEngine={ctx:null,source:null,master:null,dry:null,bass:null,body:null,clarity:null,treble:null,compressor:null,enabled:false,ready:false,preset:'hifi'};
-const presets={
- hifi:{bass:1.5,body:0,clarity:1.2,treble:1.5,threshold:-18,ratio:1.7},
- bass:{bass:5.5,body:1.5,clarity:.5,treble:1,threshold:-20,ratio:2},
- voice:{bass:-1,body:1.5,clarity:3.2,treble:2,threshold:-19,ratio:1.8},
- balanced:{bass:1,body:.5,clarity:1,treble:1,threshold:-18,ratio:1.6}
-};
-function initAudioEngine(){
- if(audioEngine.ready)return true;
- const AudioContextClass=window.AudioContext||window.webkitAudioContext;
- if(!AudioContextClass){$('engineNote').textContent='This browser does not support Web Audio processing. Original radio playback remains available.';return false}
- try{
-  const ctx=new AudioContextClass();
-  const source=ctx.createMediaElementSource(audio);
-  const dry=ctx.createGain();dry.gain.value=1;
-  const bass=ctx.createBiquadFilter();bass.type='lowshelf';bass.frequency.value=110;
-  const body=ctx.createBiquadFilter();body.type='peaking';body.frequency.value=250;body.Q.value=.8;
-  const clarity=ctx.createBiquadFilter();clarity.type='peaking';clarity.frequency.value=2800;clarity.Q.value=1;
-  const treble=ctx.createBiquadFilter();treble.type='highshelf';treble.frequency.value=8500;
-  const compressor=ctx.createDynamicsCompressor();compressor.attack.value=.012;compressor.release.value=.22;compressor.knee.value=12;
-  const master=ctx.createGain();master.gain.value=audio.volume;
-  source.connect(dry);dry.connect(ctx.destination);
-  source.connect(bass);bass.connect(body);body.connect(clarity);clarity.connect(treble);treble.connect(compressor);compressor.connect(master);master.connect(ctx.destination);
-  Object.assign(audioEngine,{ctx,source,master,dry,bass,body,clarity,treble,compressor,ready:true});
-  return true;
- }catch(err){console.error('Audio engine initialization failed:',err);$('engineNote').textContent='Smart Audio Engine could not start in this browser. Original radio playback is still available.';return false}
-}
-function applyPreset(name){
- const p=presets[name];if(!p)return;audioEngine.preset=name;
- document.querySelectorAll('.preset').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===name)));
- if(!audioEngine.ready)return;
- const t=audioEngine.ctx.currentTime,intensity=Number($('intensity').value)/100;
- const scale=.25+intensity*1.05;
- audioEngine.bass.gain.setTargetAtTime(p.bass*scale,t,.08);
- audioEngine.body.gain.setTargetAtTime(p.body*scale,t,.08);
- audioEngine.clarity.gain.setTargetAtTime(p.clarity*scale,t,.08);
- audioEngine.treble.gain.setTargetAtTime(p.treble*scale,t,.08);
- audioEngine.compressor.threshold.setTargetAtTime(p.threshold,t,.08);
- audioEngine.compressor.ratio.setTargetAtTime(p.ratio,t,.08);
-}
-function setEngineEnabled(on){
- if(on&&!initAudioEngine()){ $('engineToggle').setAttribute('aria-pressed','false');return }
- if(on){
-  audioEngine.ctx.resume().then(()=>{
-   audioEngine.enabled=true;audio.volume=1;audioEngine.dry.gain.setTargetAtTime(0,audioEngine.ctx.currentTime,.04);
-   audioEngine.master.gain.setTargetAtTime(Number($('volume').value)/100,audioEngine.ctx.currentTime,.04);
-   $('audioEngine').classList.add('active');$('engineToggle').textContent='ENGINE ON';$('engineToggle').setAttribute('aria-pressed','true');
-   applyPreset(audioEngine.preset);
-   $('engineNote').textContent='Smart Audio Engine is active. If you hear silence, your radio stream host may need an Access-Control-Allow-Origin (CORS) header; turn the engine off to return to unprocessed playback.';
-  }).catch(err=>{console.warn(err);$('engineNote').textContent='Audio processing could not start. Please use the original audio mode.'});
- }else if(audioEngine.ready){
-  audioEngine.enabled=false;audio.volume=Number($('volume').value)/100;audioEngine.dry.gain.setTargetAtTime(1,audioEngine.ctx.currentTime,.04);
-  audioEngine.master.gain.setTargetAtTime(0,audioEngine.ctx.currentTime,.04);
-  $('audioEngine').classList.remove('active');$('engineToggle').textContent='ENGINE OFF';$('engineToggle').setAttribute('aria-pressed','false');
-  $('engineNote').textContent='Original radio sound is active. Smart processing is off.';
- }else{
-  $('engineToggle').textContent='ENGINE OFF';$('engineToggle').setAttribute('aria-pressed','false');
- }
-}
-$('engineToggle').addEventListener('click',()=>setEngineEnabled(!audioEngine.enabled));
-document.querySelectorAll('.preset').forEach(button=>button.addEventListener('click',()=>applyPreset(button.dataset.preset)));
-$('intensity').addEventListener('input',e=>{$('intensityValue').textContent=e.target.value+'%';if(audioEngine.enabled)applyPreset(audioEngine.preset)});
 
 update();setInterval(update,15000);setInterval(tick,1000);
 </script>

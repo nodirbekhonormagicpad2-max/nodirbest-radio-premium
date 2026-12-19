@@ -30,6 +30,7 @@ html,body{
  margin:0;
  min-height:100%;
  width:100%;
+ max-width:100%;
  background:#080c16;
 }
 
@@ -74,7 +75,10 @@ select:focus-visible{
  radial-gradient(circle at 75% 80%,rgba(105,49,186,.24),transparent 55%);
 }
 
-.app{min-height:100dvh;}
+.app{
+ min-height:100dvh;
+ width:100%;
+}
 
 .main{
  width:100%;
@@ -121,6 +125,7 @@ select:focus-visible{
 
 .center{
  width:100%;
+ min-width:0;
  display:flex;
  justify-content:center;
  padding:0;
@@ -128,8 +133,10 @@ select:focus-visible{
 
 .player{
  width:min(100%,1500px);
+ min-width:0;
  display:grid;
- grid-template-columns:minmax(0,46%) minmax(0,54%);
+ /* Fractional columns account for the gap; 46% + 54% + gap could overflow. */
+ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
  align-items:center;
  gap:clamp(18px,2.4vw,36px);
  padding:clamp(16px,2vw,30px);
@@ -145,8 +152,8 @@ select:focus-visible{
 .art{
  position:relative;
  width:100%;
- aspect-ratio:1/1;
  min-width:0;
+ aspect-ratio:1/1;
  overflow:hidden;
  border-radius:20px;
  background:linear-gradient(145deg,#143f56,#382451);
@@ -292,12 +299,14 @@ select:focus-visible{
  border-radius:999px;
  padding:15px 19px;
  min-width:0;
+ width:100%;
 }
 
 .bottom svg{width:20px;height:20px;flex:none;}
 
 .volume{
  flex:1;
+ width:100%;
  min-width:0;
  accent-color:#f7f7ff;
  cursor:pointer;
@@ -360,6 +369,7 @@ select:focus-visible{
  font-size:11px;
  color:#b6c1d4;
  padding:12px 0 0;
+ width:100%;
 }
 
 /* =================================
@@ -378,7 +388,7 @@ select:focus-visible{
  .player{
   width:min(94vw,1900px);
   max-width:1900px;
-  grid-template-columns:minmax(0,44%) minmax(0,56%);
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
   gap:clamp(28px,2.5vw,65px);
   padding:clamp(25px,2.2vw,55px);
   border-radius:35px;
@@ -440,7 +450,14 @@ select:focus-visible{
 @media screen and (min-width:701px) and (max-width:1599px){
 
  .main{
+  width:100%;
   padding:clamp(16px,2.5vh,28px) clamp(20px,3vw,55px);
+  justify-content:center;
+ }
+
+ .center{
+  width:100%;
+  display:flex;
   justify-content:center;
  }
 
@@ -451,8 +468,8 @@ select:focus-visible{
 
  .player{
   width:100%;
-  max-width:1400px;
-  grid-template-columns:minmax(0,46%) minmax(0,54%);
+  max-width:1500px;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
   gap:clamp(14px,2vw,30px);
   padding:clamp(16px,2vw,30px);
  }
@@ -462,7 +479,11 @@ select:focus-visible{
   max-height:58vh;
  }
 
- .details{padding:12px;}
+ .details{
+  width:100%;
+  min-width:0;
+  padding:12px;
+ }
 
  .track{
   font-size:clamp(28px,3vw,48px);
@@ -483,6 +504,7 @@ select:focus-visible{
 @media screen and (min-width:701px) and (max-width:1100px){
 
  .player{
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
   gap:14px;
   padding:14px;
  }
@@ -572,6 +594,7 @@ select:focus-visible{
 
 /* =================================
    TELEFON VA MOBIL QURILMALAR
+   Mobil dizayn avvalgidek saqlangan
 ================================= */
 
 @media screen and (max-width:700px){

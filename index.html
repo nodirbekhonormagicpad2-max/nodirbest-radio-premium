@@ -19,7 +19,6 @@
 <script>
 window.__onGCastApiAvailable = function(isAvailable) {
   window.nodirBestCastAvailable = isAvailable;
-
   if (typeof window.initNodirBestCast === 'function') {
     window.initNodirBestCast(isAvailable);
   }
@@ -315,56 +314,61 @@ button:focus-visible{
 
 .play:hover{transform:scale(1.04)}
 
+/* STATUS TEXT HIDDEN */
+
 .status{
- font-size:13px;
- text-align:center;
- color:#c3cad9;
- margin-top:16px;
- min-height:19px;
- overflow-wrap:anywhere;
+ display:none !important;
 }
+
+/* ENLARGED UP NEXT */
 
 .up-next{
  display:flex;
  align-items:center;
- gap:13px;
- margin-top:15px;
- padding:12px;
- border:1px solid #ffffff24;
- border-radius:16px;
+ gap:20px;
+ width:100%;
+ margin-top:20px;
+ padding:20px;
+ border:1px solid #ffffff30;
+ border-radius:20px;
  background:#ffffff0b;
  min-width:0;
+ min-height:115px;
 }
 
 .next-cover{
- width:55px;
- height:55px;
+ width:88px;
+ height:88px;
  flex:none;
- border-radius:10px;
+ border-radius:12px;
  object-fit:cover;
  background:#20283a;
 }
 
-.next-info{flex:1;min-width:0}
+.next-info{
+ flex:1;
+ min-width:0;
+}
 
 .next-label{
  color:var(--green);
- font-size:11px;
+ font-size:14px;
  font-weight:800;
- letter-spacing:1.5px;
- margin-bottom:5px;
+ letter-spacing:2px;
+ margin-bottom:9px;
 }
 
 .next-title{
- font-size:15px;
- font-weight:700;
+ font-size:22px;
+ font-weight:800;
+ line-height:1.25;
  overflow-wrap:anywhere;
 }
 
 .next-artist{
- margin-top:4px;
+ margin-top:7px;
  color:#b6c1d4;
- font-size:13px;
+ font-size:18px;
  overflow-wrap:anywhere;
 }
 
@@ -380,10 +384,12 @@ button:focus-visible{
 
 @media screen and (min-width:1600px){
  .main{padding:3vh 4vw}
+
  .desktop-brand{
   font-size:clamp(56px,3.5vw,88px);
   margin-bottom:2vh;
  }
+
  .player{
   width:min(94vw,1900px);
   max-width:1900px;
@@ -391,6 +397,7 @@ button:focus-visible{
   padding:clamp(25px,2.2vw,55px);
   border-radius:35px;
  }
+
  .art{border-radius:25px}
  .details{padding:20px}
  .eyebrow{font-size:clamp(15px,1vw,23px)}
@@ -402,10 +409,22 @@ button:focus-visible{
  .play{width:105px;height:105px}
  .play svg{width:45px;height:45px}
  .icon-btn svg{width:34px;height:34px}
- .status{font-size:17px}
- .next-cover{width:75px;height:75px}
- .next-title{font-size:21px}
- .next-artist{font-size:17px}
+
+ .up-next{
+  margin-top:25px;
+  padding:28px;
+  min-height:155px;
+  gap:26px;
+ }
+
+ .next-cover{
+  width:115px;
+  height:115px;
+ }
+
+ .next-label{font-size:17px}
+ .next-title{font-size:28px}
+ .next-artist{font-size:22px}
 }
 
 /* NOTEBOOK */
@@ -414,10 +433,12 @@ button:focus-visible{
  .main{
   padding:clamp(8px,1.4vh,16px) clamp(12px,1.6vw,24px);
  }
+
  .desktop-brand{
   font-size:clamp(32px,3.2vw,50px);
   margin-bottom:clamp(8px,1.2vh,14px);
  }
+
  .player{
   width:100%;
   grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
@@ -425,34 +446,59 @@ button:focus-visible{
   padding:clamp(12px,1.45vw,21px);
   border-radius:22px;
  }
+
  .art{
   max-height:min(42vh,calc(100dvh - 245px));
   border-radius:16px;
  }
+
  .details{padding:6px 10px}
+
  .track{
   font-size:clamp(25px,2.8vw,43px);
   margin:12px 0 4px;
  }
+
  .artist{font-size:clamp(16px,1.45vw,22px)}
  .progress{margin:16px 0 4px}
  .times{font-size:11px;margin-top:7px}
+
  .controls{
   gap:clamp(16px,1.8vw,26px);
   margin:14px 0;
  }
+
  .play{
   width:clamp(58px,5.2vw,70px);
   height:clamp(58px,5.2vw,70px);
  }
+
  .play svg{width:30px;height:30px}
  .icon-btn{width:42px;height:42px}
  .icon-btn svg{width:22px;height:22px}
- .status{font-size:12px;margin-top:8px;min-height:16px}
- .up-next{margin-top:9px;padding:9px}
- .next-cover{width:44px;height:44px}
- .next-title{font-size:13px}
- .next-artist{font-size:12px}
+
+ /* UP NEXT BIGGER ON NOTEBOOK */
+
+ .up-next{
+  margin-top:14px;
+  padding:17px;
+  min-height:95px;
+  gap:16px;
+ }
+
+ .next-cover{
+  width:70px;
+  height:70px;
+ }
+
+ .next-label{
+  font-size:13px;
+  margin-bottom:6px;
+ }
+
+ .next-title{font-size:19px}
+ .next-artist{font-size:16px;margin-top:5px}
+
  .footer{padding-top:7px}
 }
 
@@ -460,23 +506,48 @@ button:focus-visible{
 
 @media screen and (min-width:701px) and (max-width:1599px) and (max-height:800px){
  .main{padding:7px}
+
  .desktop-brand{
   font-size:clamp(29px,2.8vw,42px);
   margin-bottom:7px;
  }
- .player{padding:11px;gap:12px}
- .art{max-height:min(38vh,calc(100dvh - 270px))}
+
+ .player{
+  padding:11px;
+  gap:12px;
+ }
+
+ .art{
+  max-height:min(38vh,calc(100dvh - 270px));
+ }
+
  .track{
   font-size:clamp(24px,2.6vw,38px);
   margin:9px 0 3px;
  }
+
  .progress{margin:12px 0 3px}
  .controls{margin:10px 0}
  .play{width:58px;height:58px}
  .play svg{width:27px;height:27px}
- .status{margin-top:6px}
- .up-next{margin-top:7px;padding:7px}
- .next-cover{width:40px;height:40px}
+
+ /* KEEP UP NEXT LARGE */
+
+ .up-next{
+  margin-top:12px;
+  padding:13px;
+  min-height:80px;
+  gap:13px;
+ }
+
+ .next-cover{
+  width:60px;
+  height:60px;
+ }
+
+ .next-label{font-size:12px}
+ .next-title{font-size:17px}
+ .next-artist{font-size:14px}
 }
 
 /* MOBILE */
@@ -487,7 +558,9 @@ button:focus-visible{
   min-height:100dvh;
   justify-content:flex-start;
  }
+
  .desktop-brand{display:none}
+
  .mobile-header{
   display:flex;
   align-items:center;
@@ -495,6 +568,7 @@ button:focus-visible{
   padding:20px 0 16px;
   width:100%;
  }
+
  .mobile-header .brand{
   display:flex;
   align-items:center;
@@ -507,12 +581,15 @@ button:focus-visible{
   background-clip:text;
   color:transparent;
  }
+
  .mobile-header svg{
   width:29px;
   height:29px;
   flex:none;
  }
+
  .center{display:block}
+
  .player{
   display:flex;
   flex-direction:column;
@@ -522,6 +599,7 @@ button:focus-visible{
   gap:0;
   border-radius:24px;
  }
+
  .art{
   width:100%;
   aspect-ratio:1/1;
@@ -529,25 +607,61 @@ button:focus-visible{
   border-radius:18px;
   flex:none;
  }
- .details{width:100%;padding:20px 8px 9px}
- .track{margin:11px 0 4px;font-size:clamp(27px,7vw,36px)}
+
+ .details{
+  width:100%;
+  padding:20px 8px 9px;
+ }
+
+ .track{
+  margin:11px 0 4px;
+  font-size:clamp(27px,7vw,36px);
+ }
+
  .artist{font-size:17px}
  .eyebrow{font-size:11px}
  .progress{margin-top:22px}
+
  .controls{
   margin:16px 0 18px;
   gap:20px;
  }
+
  .play{width:67px;height:67px}
  .play svg{width:31px;height:31px}
  .icon-btn{width:45px;height:45px}
- .status{margin-top:12px}
- .up-next{margin-top:12px;padding:11px}
+
+ /* MOBILE UP NEXT */
+
+ .up-next{
+  margin-top:12px;
+  padding:13px;
+  min-height:85px;
+  gap:13px;
+ }
+
+ .next-cover{
+  width:65px;
+  height:65px;
+ }
+
+ .next-label{
+  font-size:12px;
+  margin-bottom:6px;
+ }
+
+ .next-title{font-size:17px}
+ .next-artist{font-size:14px}
+
  .footer{padding:9px 0 12px}
 }
 
 @media screen and (max-width:380px){
- .main{padding-left:10px;padding-right:10px}
+ .main{
+  padding-left:10px;
+  padding-right:10px;
+ }
+
  .controls{gap:12px}
  .player{padding:10px}
  .track{font-size:26px}
@@ -657,9 +771,8 @@ button:focus-visible{
 
 </div>
 
-<div id="status" class="status" role="status">
- Press Play to listen live
-</div>
+<!-- STATUS KEPT FOR ACCESSIBILITY AND JAVASCRIPT, HIDDEN VISUALLY -->
+<div id="status" class="status" role="status" aria-live="polite"></div>
 
 <div class="up-next" aria-label="Next song">
 
@@ -946,7 +1059,6 @@ setInterval(tick, 1000);
 
  let castInitialized = false;
 
- // Keep the Cast button visible so Play stays centered.
  castButton.style.display = 'grid';
 
  castButton.onclick = function () {
@@ -1000,7 +1112,6 @@ setInterval(tick, 1000);
    try {
     let session = context.getCurrentSession();
 
-    // Disconnect if already connected.
     if (session) {
      await context.endCurrentSession(true);
      setStatus('Disconnected from Chromecast');
@@ -1009,17 +1120,14 @@ setInterval(tick, 1000);
 
     setStatus('Connecting to Chromecast…');
 
-    // Open the device selection dialog.
     await context.requestSession();
 
-    // Get the active Cast session.
     session = context.getCurrentSession();
 
     if (!session) {
      throw new Error('Cast session was not created');
     }
 
-    // Create the live radio media request.
     const mediaInfo = new chrome.cast.media.MediaInfo(
      RADIO_STREAM,
      'audio/mpeg'
@@ -1043,7 +1151,6 @@ setInterval(tick, 1000);
 
     setStatus('Loading NodirBest Radio on Chromecast…');
 
-    // Send the radio stream to the TV.
     await session.loadMedia(request);
 
     setStatus('NodirBest Radio is playing on Chromecast');
@@ -1059,7 +1166,6 @@ setInterval(tick, 1000);
   };
  };
 
- // Handle the case where Cast API loaded before this script.
  if (typeof window.nodirBestCastAvailable === 'boolean') {
   window.initNodirBestCast(
    window.nodirBestCastAvailable

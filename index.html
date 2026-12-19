@@ -983,6 +983,168 @@ and (max-height:800px){
 
 }
 
+
+/* ==========================================
+   COMPUTER / NOTEBOOK OVERRIDE
+   Desktop pointer detection, not width alone.
+   Keeps touch-first mobile/tablet and TV styles.
+========================================== */
+
+@media screen and (min-width:701px) and (hover:hover) and (pointer:fine){
+
+ .main{
+  width:100%;
+  min-height:100vh;
+  min-height:100dvh;
+  padding:clamp(8px,1.2vh,18px) clamp(14px,2.2vw,38px);
+  justify-content:center;
+  align-items:center;
+ }
+
+ .desktop-brand{
+  font-size:clamp(34px,3vw,56px);
+  line-height:1;
+  margin:0 auto clamp(8px,1.1vh,14px);
+ }
+
+ .center{
+  width:100%;
+  min-width:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+ }
+
+ .player{
+  width:min(94vw,1500px);
+  max-width:1500px;
+  min-width:0;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(14px,2vw,30px);
+  padding:clamp(12px,1.5vw,24px);
+  border-radius:24px;
+ }
+
+ .art{
+  width:min(100%, calc(100dvh - 245px));
+  height:auto;
+  max-height:none;
+  aspect-ratio:1/1;
+  justify-self:center;
+  align-self:center;
+  border-radius:18px;
+ }
+
+ .details{
+  min-width:0;
+  padding:clamp(4px,1vh,12px) clamp(6px,1vw,14px);
+ }
+
+ .eyebrow{
+  font-size:clamp(10px,.85vw,14px);
+  gap:8px;
+ }
+
+ .track{
+  font-size:clamp(26px,2.7vw,48px);
+  line-height:1.08;
+  margin:clamp(8px,1.5vh,16px) 0 4px;
+ }
+
+ .artist{
+  font-size:clamp(16px,1.5vw,25px);
+ }
+
+ .progress{
+  margin:clamp(12px,2vh,24px) 0 4px;
+ }
+
+ .times{
+  font-size:11px;
+  margin-top:7px;
+ }
+
+ .controls{
+  gap:clamp(16px,2vw,30px);
+  margin:clamp(10px,1.8vh,20px) 0;
+ }
+
+ .play{
+  width:clamp(58px,4.8vw,78px);
+  height:clamp(58px,4.8vw,78px);
+ }
+
+ .play svg{width:30px;height:30px;}
+ .icon-btn svg{width:23px;height:23px;}
+
+ .bottom{
+  gap:10px;
+  padding:clamp(9px,1.2vh,14px) 14px;
+ }
+
+ .bottom svg{width:18px;height:18px;}
+
+ .status{
+  font-size:12px;
+  margin-top:clamp(6px,1vh,12px);
+  min-height:15px;
+ }
+
+ .up-next{
+  gap:10px;
+  margin-top:clamp(7px,1vh,13px);
+  padding:9px 11px;
+  border-radius:13px;
+ }
+
+ .next-cover{
+  width:clamp(40px,3.2vw,55px);
+  height:clamp(40px,3.2vw,55px);
+ }
+
+ .next-label{font-size:10px;margin-bottom:3px;}
+ .next-title{font-size:clamp(12px,.9vw,15px);}
+ .next-artist{font-size:clamp(11px,.8vw,13px);margin-top:3px;}
+
+ .footer{
+  font-size:10px;
+  padding-top:6px;
+ }
+
+}
+
+/* Short desktop/notebook viewports: fit the artwork to available height. */
+@media screen and (min-width:701px) and (hover:hover) and (pointer:fine) and (max-height:800px){
+
+ .main{padding-top:5px;padding-bottom:5px;}
+
+ .desktop-brand{
+  font-size:clamp(29px,2.5vw,42px);
+  margin-bottom:5px;
+ }
+
+ .player{
+  padding:10px;
+  gap:clamp(10px,1.3vw,18px);
+ }
+
+ .art{
+  width:min(100%, calc(100dvh - 205px));
+ }
+
+ .track{margin:7px 0 3px;}
+ .progress{margin:10px 0 3px;}
+ .controls{margin:7px 0;}
+ .play{width:54px;height:54px;}
+ .play svg{width:25px;height:25px;}
+ .bottom{padding:7px 10px;}
+ .status{margin-top:4px;min-height:12px;}
+ .up-next{margin-top:5px;padding:6px 8px;}
+ .next-cover{width:35px;height:35px;}
+ .footer{padding-top:3px;}
+
+}
+
 </style>
 </head>
 

@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,7 +7,7 @@
 <meta name="theme-color" content="#080c16">
 <meta name="description" content="NodirBest Radio — The best music, all the time. Listen live.">
 
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest" type="application/manifest+json">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -16,6 +17,7 @@
 
 <title>NodirBest Radio — Live</title>
 
+<!-- Google Cast Sender SDK -->
 <script>
 window.__onGCastApiAvailable = function(isAvailable) {
   window.nodirBestCastAvailable = isAvailable;
@@ -24,7 +26,6 @@ window.__onGCastApiAvailable = function(isAvailable) {
   }
 };
 </script>
-
 <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
 
 <style>
@@ -45,6 +46,8 @@ html,body{
  background:#080c16;
 }
 
+html{min-height:100%;}
+
 body{
  min-height:100dvh;
  color:var(--white);
@@ -52,13 +55,16 @@ body{
  overflow-x:hidden;
 }
 
+button,input,select{font:inherit}
+
 button{
- font:inherit;
  cursor:pointer;
  -webkit-tap-highlight-color:transparent;
 }
 
-button:focus-visible{
+button:focus-visible,
+input:focus-visible,
+select:focus-visible{
  outline:3px solid #b48cff;
  outline-offset:3px;
 }
@@ -81,7 +87,10 @@ button:focus-visible{
  radial-gradient(circle at 75% 80%,rgba(105,49,186,.24),transparent 55%);
 }
 
-.app{min-height:100dvh;width:100%}
+.app{
+ min-height:100dvh;
+ width:100%;
+}
 
 .main{
  width:100%;
@@ -124,13 +133,14 @@ button:focus-visible{
  color:#80dfff;
 }
 
-.mobile-header{display:none}
+.mobile-header{display:none;}
 
 .center{
  width:100%;
  min-width:0;
  display:flex;
  justify-content:center;
+ padding:0;
 }
 
 .player{
@@ -232,7 +242,7 @@ button:focus-visible{
  overflow-wrap:anywhere;
 }
 
-.progress{margin:27px 0 5px}
+.progress{margin:27px 0 5px;}
 
 .rail{
  height:6px;
@@ -257,39 +267,11 @@ button:focus-visible{
 }
 
 .controls{
- display:grid;
- grid-template-columns:1fr 1fr 1fr;
+ display:flex;
  align-items:center;
- justify-items:center;
- gap:20px;
+ justify-content:center;
+ gap:30px;
  margin:25px 0 22px;
- width:100%;
-}
-
-.icon-btn{
- width:48px;
- height:48px;
- flex:none;
- border:0;
- background:transparent;
- color:#d7dbea;
- padding:9px;
- display:grid;
- place-items:center;
-}
-
-.icon-btn svg{
- width:25px;
- height:25px;
-}
-
-#castControl{grid-column:1}
-.play{grid-column:2}
-#shareControl{grid-column:3}
-
-.icon-btn:hover{
- color:#fff;
- transform:scale(1.08);
 }
 
 .play{
@@ -305,62 +287,91 @@ button:focus-visible{
  box-shadow:0 0 35px #ffffff4f;
 }
 
-.play svg{
- width:34px;
- height:34px;
+.play svg{width:34px;height:34px;}
+.play:hover{transform:scale(1.04);}
+
+.icon-btn{
+ border:0;
+ background:transparent;
+ color:#d7dbea;
+ padding:9px;
+ display:grid;
+ place-items:center;
 }
 
-.play:hover{transform:scale(1.04)}
+.icon-btn svg{width:25px;height:25px;}
 
-.status{display:none !important}
+.bottom{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ background:#ffffff0d;
+ border:1px solid #ffffff20;
+ border-radius:999px;
+ padding:15px 19px;
+ min-width:0;
+ width:100%;
+}
+
+.bottom svg{width:20px;height:20px;flex:none;}
+
+.volume{
+ flex:1;
+ width:100%;
+ min-width:0;
+ accent-color:#f7f7ff;
+ cursor:pointer;
+}
+
+.status{
+ font-size:13px;
+ text-align:center;
+ color:#c3cad9;
+ margin-top:16px;
+ min-height:19px;
+}
 
 .up-next{
  display:flex;
  align-items:center;
- gap:20px;
- width:100%;
- margin-top:20px;
- padding:20px;
- border:1px solid #ffffff30;
- border-radius:20px;
+ gap:13px;
+ margin-top:15px;
+ padding:12px;
+ border:1px solid #ffffff24;
+ border-radius:16px;
  background:#ffffff0b;
  min-width:0;
- min-height:115px;
 }
 
 .next-cover{
- width:88px;
- height:88px;
+ width:55px;
+ height:55px;
  flex:none;
- border-radius:12px;
+ border-radius:10px;
  object-fit:cover;
  background:#20283a;
 }
 
-.next-info{
- flex:1;
- min-width:0;
-}
+.next-info{flex:1;min-width:0;}
 
 .next-label{
  color:var(--green);
- font-size:14px;
+ font-size:11px;
  font-weight:800;
- letter-spacing:2px;
- margin-bottom:9px;
+ letter-spacing:1.5px;
+ margin-bottom:5px;
 }
 
 .next-title{
- font-size:22px;
- font-weight:800;
- line-height:1.25;
+ font-size:15px;
+ font-weight:700;
  overflow-wrap:anywhere;
 }
 
 .next-artist{
- margin-top:7px;
+ margin-top:4px;
  color:#b6c1d4;
- font-size:18px;
+ font-size:13px;
  overflow-wrap:anywhere;
 }
 
@@ -372,10 +383,13 @@ button:focus-visible{
  width:100%;
 }
 
-/* LARGE TV - ORIGINAL DESIGN UNCHANGED */
+/* =================================
+   LG SMART TV VA KATTA MONITORLAR
+================================= */
 
 @media screen and (min-width:1600px){
- .main{padding:3vh 4vw}
+
+ .main{padding:3vh 4vw;}
 
  .desktop-brand{
   font-size:clamp(56px,3.5vw,88px);
@@ -385,71 +399,154 @@ button:focus-visible{
  .player{
   width:min(94vw,1900px);
   max-width:1900px;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
   gap:clamp(28px,2.5vw,65px);
   padding:clamp(25px,2.2vw,55px);
   border-radius:35px;
  }
 
- .art{border-radius:25px}
- .details{padding:20px}
- .eyebrow{font-size:clamp(15px,1vw,23px)}
- .track{font-size:clamp(42px,3vw,78px)}
- .artist{font-size:clamp(24px,1.6vw,38px)}
- .progress{margin-top:40px}
- .rail{height:9px}
- .controls{gap:45px;margin:35px 0}
- .play{width:105px;height:105px}
- .play svg{width:45px;height:45px}
- .icon-btn svg{width:34px;height:34px}
+ .art{border-radius:25px;}
 
- .up-next{
-  margin-top:25px;
-  padding:28px;
-  min-height:155px;
-  gap:26px;
+ .details{padding:20px;}
+
+ .eyebrow{font-size:clamp(15px,1vw,23px);}
+
+ .track{
+  font-size:clamp(42px,3vw,78px);
+  line-height:1.15;
  }
 
- .next-cover{width:115px;height:115px}
- .next-label{font-size:17px}
- .next-title{font-size:28px}
- .next-artist{font-size:22px}
+ .artist{font-size:clamp(24px,1.6vw,38px);}
+
+ .progress{margin-top:40px;}
+
+ .rail{height:9px;}
+
+ .controls{
+  gap:45px;
+  margin:35px 0;
+ }
+
+ .play{
+  width:105px;
+  height:105px;
+ }
+
+ .play svg{width:45px;height:45px;}
+
+ .icon-btn svg{width:34px;height:34px;}
+
+ .bottom{padding:20px 25px;}
+
+ .volume{height:25px;}
+
+ .status{font-size:17px;}
+
+ .up-next{
+  padding:18px;
+  margin-top:22px;
+ }
+
+ .next-cover{width:75px;height:75px;}
+
+ .next-title{font-size:21px;}
+
+ .next-artist{font-size:17px;}
 }
 
-/* NOTEBOOK - ORIGINAL DESIGN */
+/* ==========================================
+   NOTEBOOK, DESKTOP VA GORIZONTAL PLANSHEET
+   Faqat 701px–1599px ekranlar uchun.
+   TV (1600px+) va mobil (700px gacha) saqlanadi.
+========================================== */
 
 @media screen and (min-width:701px) and (max-width:1599px){
+
+ html,body{
+  width:100%;
+  max-width:100%;
+ }
+
+ .app{
+  width:100%;
+  min-height:100vh;
+  min-height:100dvh;
+ }
+
  .main{
+  width:100%;
+  min-height:100vh;
+  min-height:100dvh;
   padding:clamp(8px,1.4vh,16px) clamp(12px,1.6vw,24px);
+  justify-content:center;
+  align-items:center;
  }
 
  .desktop-brand{
+  width:100%;
   font-size:clamp(32px,3.2vw,50px);
-  margin-bottom:clamp(8px,1.2vh,14px);
+  line-height:1;
+  margin:0 auto clamp(8px,1.2vh,14px);
+ }
+
+ .center{
+  width:100%;
+  min-width:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
  }
 
  .player{
   width:100%;
+  max-width:none;
+  min-width:0;
   grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  align-items:center;
   gap:clamp(12px,1.5vw,22px);
   padding:clamp(12px,1.45vw,21px);
   border-radius:22px;
  }
 
  .art{
-  max-height:min(42vh,calc(100dvh - 245px));
+  width:100%;
+  min-width:0;
+  max-height:42vh;
+  max-height:min(42vh, calc(100dvh - 285px));
+  aspect-ratio:1/1;
+  align-self:center;
   border-radius:16px;
  }
 
- .details{padding:6px 10px}
+ .details{
+  width:100%;
+  min-width:0;
+  padding:6px clamp(6px,.8vw,12px);
+ }
+
+ .eyebrow{
+  font-size:clamp(10px,.85vw,13px);
+  gap:8px;
+ }
 
  .track{
   font-size:clamp(25px,2.8vw,43px);
+  line-height:1.1;
   margin:12px 0 4px;
  }
 
- .artist{font-size:clamp(16px,1.45vw,22px)}
- .progress{margin:16px 0 4px}
- .times{font-size:11px;margin-top:7px}
+ .artist{
+  font-size:clamp(16px,1.45vw,22px);
+ }
+
+ .progress{
+  margin:16px 0 4px;
+ }
+
+ .times{
+  font-size:11px;
+  margin-top:7px;
+ }
 
  .controls{
   gap:clamp(16px,1.8vw,26px);
@@ -461,38 +558,92 @@ button:focus-visible{
   height:clamp(58px,5.2vw,70px);
  }
 
- .play svg{width:30px;height:30px}
- .icon-btn{width:42px;height:42px}
- .icon-btn svg{width:22px;height:22px}
-
- .up-next{
-  margin-top:14px;
-  padding:17px;
-  min-height:95px;
-  gap:16px;
+ .play svg{
+  width:30px;
+  height:30px;
  }
 
- .next-cover{width:70px;height:70px}
- .next-label{font-size:13px;margin-bottom:6px}
- .next-title{font-size:19px}
- .next-artist{font-size:16px;margin-top:5px}
- .footer{padding-top:7px}
+ .icon-btn svg{
+  width:22px;
+  height:22px;
+ }
+
+ .bottom{
+  gap:10px;
+  padding:10px 13px;
+ }
+
+ .bottom svg{
+  width:18px;
+  height:18px;
+ }
+
+ .status{
+  font-size:12px;
+  margin-top:8px;
+  min-height:16px;
+ }
+
+ .up-next{
+  gap:10px;
+  margin-top:9px;
+  padding:9px;
+  border-radius:13px;
+ }
+
+ .next-cover{
+  width:44px;
+  height:44px;
+ }
+
+ .next-label{
+  font-size:10px;
+  margin-bottom:3px;
+ }
+
+ .next-title{
+  font-size:13px;
+ }
+
+ .next-artist{
+  font-size:12px;
+  margin-top:2px;
+ }
+
+ .footer{
+  padding-top:7px;
+ }
+
 }
 
-/* SHORT NOTEBOOK */
+/* PAST BO'YLI NOTEBOOKLAR: player balandligini yanada qisqartirish */
 
-@media screen and (min-width:701px) and (max-width:1599px) and (max-height:800px){
- .main{padding:7px}
+@media screen and (min-width:701px)
+and (max-width:1599px)
+and (max-height:800px){
+
+ .main{
+  padding-top:7px;
+  padding-bottom:7px;
+ }
 
  .desktop-brand{
   font-size:clamp(29px,2.8vw,42px);
   margin-bottom:7px;
  }
 
- .player{padding:11px;gap:12px}
+ .player{
+  padding:11px;
+  gap:12px;
+ }
 
  .art{
-  max-height:min(38vh,calc(100dvh - 270px));
+  max-height:38vh;
+  max-height:min(38vh, calc(100dvh - 270px));
+ }
+
+ .details{
+  padding:4px 8px;
  }
 
  .track{
@@ -500,264 +651,61 @@ button:focus-visible{
   margin:9px 0 3px;
  }
 
- .progress{margin:12px 0 3px}
- .controls{margin:10px 0}
- .play{width:58px;height:58px}
- .play svg{width:27px;height:27px}
-
- .up-next{
-  margin-top:12px;
-  padding:13px;
-  min-height:80px;
-  gap:13px;
- }
-
- .next-cover{width:60px;height:60px}
- .next-label{font-size:12px}
- .next-title{font-size:17px}
- .next-artist{font-size:14px}
-}
-
-/* ==================================================
-   DESKTOP FULL SCREEN LAYOUT
-   ONLY COMPUTER AND LAPTOP
-   MOBILE AND LG TV RULES ARE NOT CHANGED
-================================================== */
-
-@media screen and (min-width:701px)
- and (hover:hover)
- and (pointer:fine){
-
- html,body{
-  width:100%;
-  min-height:100%;
-  margin:0;
- }
-
- body{
-  min-height:100dvh;
-  overflow-x:hidden;
- }
-
- .app{
-  width:100%;
-  min-height:100dvh;
- }
-
- .main{
-  width:100%;
-  height:100dvh;
-  min-height:0;
-  padding:clamp(10px,2vh,22px) clamp(14px,2vw,32px);
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-start;
-  align-items:stretch;
-  gap:clamp(8px,1.5vh,16px);
- }
-
- .desktop-brand{
-  flex:none;
-  width:100%;
-  margin:0 auto;
-  text-align:center;
-  justify-content:center;
-  font-size:clamp(35px,3.5vw,65px);
-  line-height:1;
- }
-
- .center{
-  width:100%;
-  flex:1 1 auto;
-  min-height:0;
-  display:flex;
-  align-items:stretch;
-  justify-content:center;
- }
-
- .player{
-  width:100%;
-  max-width:none;
-  height:100%;
-  min-height:0;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
-  align-items:stretch;
-  gap:clamp(18px,2.5vw,42px);
-  padding:clamp(14px,2vh,26px);
-  border-radius:26px;
- }
-
- .art{
-  width:100%;
-  height:100%;
-  max-height:none;
-  min-height:0;
-  aspect-ratio:auto;
-  align-self:stretch;
- }
-
- .art img{
-  object-fit:contain;
- }
-
- .details{
-  width:100%;
-  height:100%;
-  min-height:0;
-  padding:clamp(8px,1.5vh,20px);
-  justify-content:center;
-  overflow:hidden;
- }
-
- .eyebrow{
-  font-size:clamp(11px,1vw,17px);
- }
-
- .track{
-  font-size:clamp(27px,3vw,58px);
-  margin:clamp(10px,2vh,22px) 0 5px;
- }
-
- .artist{
-  font-size:clamp(16px,1.5vw,26px);
- }
-
  .progress{
-  margin:clamp(15px,3vh,35px) 0 5px;
+  margin:12px 0 3px;
  }
-
- .rail{height:7px}
 
  .controls{
-  margin:clamp(12px,2.5vh,28px) 0;
-  gap:clamp(16px,2vw,35px);
+  margin:10px 0;
  }
 
  .play{
-  width:clamp(62px,6vw,90px);
-  height:clamp(62px,6vw,90px);
+  width:58px;
+  height:58px;
  }
 
  .play svg{
-  width:clamp(28px,3vw,40px);
-  height:clamp(28px,3vw,40px);
+  width:27px;
+  height:27px;
  }
 
- .icon-btn{
-  width:clamp(42px,4vw,58px);
-  height:clamp(42px,4vw,58px);
+ .bottom{
+  padding:8px 11px;
  }
 
- .icon-btn svg{
-  width:clamp(23px,2.3vw,32px);
-  height:clamp(23px,2.3vw,32px);
- }
-
- .up-next{
-  flex:none;
-  width:100%;
-  min-height:clamp(75px,13vh,125px);
-  margin-top:clamp(8px,1.5vh,17px);
-  padding:clamp(10px,1.5vw,20px);
-  gap:clamp(12px,1.5vw,22px);
- }
-
- .next-cover{
-  width:clamp(55px,7vw,95px);
-  height:clamp(55px,7vw,95px);
- }
-
- .next-label{
-  font-size:clamp(11px,1vw,15px);
-  margin-bottom:5px;
- }
-
- .next-title{
-  font-size:clamp(16px,1.5vw,23px);
- }
-
- .next-artist{
-  font-size:clamp(13px,1.2vw,19px);
-  margin-top:4px;
- }
-
- .footer{
-  flex:none;
-  width:100%;
-  padding:0 0 2px;
-  font-size:11px;
- }
-}
-
-/* SHORT COMPUTER / LAPTOP SCREEN */
-
-@media screen and (min-width:701px)
- and (hover:hover)
- and (pointer:fine)
- and (max-height:750px){
-
- .main{
-  padding:6px 14px;
-  gap:6px;
- }
-
- .desktop-brand{
-  font-size:clamp(27px,2.8vw,43px);
- }
-
- .player{
-  padding:10px;
-  gap:14px;
- }
-
- .details{
-  padding:5px 8px;
- }
-
- .track{
-  font-size:clamp(23px,2.4vw,38px);
-  margin:8px 0 3px;
- }
-
- .progress{margin:10px 0 3px}
-
- .controls{margin:8px 0}
-
- .play{
-  width:55px;
-  height:55px;
- }
-
- .play svg{
-  width:25px;
-  height:25px;
+ .status{
+  margin-top:6px;
  }
 
  .up-next{
-  min-height:65px;
   margin-top:7px;
-  padding:8px 12px;
+  padding:7px;
  }
 
  .next-cover{
-  width:48px;
-  height:48px;
+  width:40px;
+  height:40px;
  }
 
- .next-title{font-size:16px}
- .next-artist{font-size:13px}
 }
 
-/* MOBILE - ORIGINAL DESIGN UNCHANGED */
+/* Ekran balandligi juda kichik bo'lsa, scrollni yashirmaymiz:
+   kontent kesilmasligi uchun sahifa tabiiy pastga davom etadi. */
+
+/* =================================
+   TELEFON VA MOBIL QURILMALAR
+   Mobil dizayn avvalgidek saqlangan
+================================= */
 
 @media screen and (max-width:700px){
+
  .main{
   padding:0 16px 18px;
   min-height:100dvh;
   justify-content:flex-start;
  }
 
- .desktop-brand{display:none}
+ .desktop-brand{display:none;}
 
  .mobile-header{
   display:flex;
@@ -786,7 +734,10 @@ button:focus-visible{
   flex:none;
  }
 
- .center{display:block}
+ .center{
+  display:block;
+  padding:0;
+ }
 
  .player{
   display:flex;
@@ -806,6 +757,8 @@ button:focus-visible{
   flex:none;
  }
 
+ .art img{object-fit:contain;}
+
  .details{
   width:100%;
   padding:20px 8px 9px;
@@ -816,56 +769,394 @@ button:focus-visible{
   font-size:clamp(27px,7vw,36px);
  }
 
- .artist{font-size:17px}
- .eyebrow{font-size:11px}
- .progress{margin-top:22px}
+ .artist{font-size:17px;}
+
+ .eyebrow{font-size:11px;}
+
+ .progress{margin-top:22px;}
 
  .controls{
   margin:16px 0 18px;
-  gap:20px;
+  gap:28px;
  }
 
- .play{width:67px;height:67px}
- .play svg{width:31px;height:31px}
- .icon-btn{width:45px;height:45px}
+ .play{
+  width:67px;
+  height:67px;
+ }
+
+ .bottom{padding:13px 16px;}
+
+ .status{margin-top:12px;}
 
  .up-next{
   margin-top:12px;
-  padding:13px;
-  min-height:85px;
-  gap:13px;
+  padding:11px;
  }
 
- .next-cover{width:65px;height:65px}
+ .footer{padding:9px 0 12px;}
 
- .next-label{
-  font-size:12px;
-  margin-bottom:6px;
- }
-
- .next-title{font-size:17px}
- .next-artist{font-size:14px}
-
- .footer{padding:9px 0 12px}
 }
 
+/* JUDA KICHIK TELEFONLAR */
+
 @media screen and (max-width:380px){
+
  .main{
   padding-left:10px;
   padding-right:10px;
  }
 
- .controls{gap:12px}
- .player{padding:10px}
- .track{font-size:26px}
+ .controls{gap:20px;}
+
+ .player{padding:10px;}
+
+ .track{font-size:26px;}
+
 }
 
+/* ANIMATSIYANI CHEKLASH */
+
 @media(prefers-reduced-motion:reduce){
+
  *,*:before,*:after{
   transition:none!important;
   animation:none!important;
  }
+
 }
+
+
+/* ==========================================
+   FINAL NOTEBOOK FIT — HEIGHT-FIRST LAYOUT
+   Applies only to desktop/notebook widths.
+   Mobile (<=700px) and TV (>=1600px) untouched.
+========================================== */
+
+@media screen and (min-width:701px) and (max-width:1599px) and (max-height:900px){
+
+ html,body{
+  min-height:100%;
+ }
+
+ .main{
+  min-height:100dvh;
+  padding:6px clamp(10px,1.4vw,20px);
+  justify-content:center;
+  gap:0;
+ }
+
+ .desktop-brand{
+  font-size:clamp(28px,3vw,44px);
+  line-height:1;
+  margin:0 auto 6px;
+ }
+
+ .player{
+  width:100%;
+  max-width:none;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(10px,1.3vw,18px);
+  padding:clamp(9px,1.1vw,15px);
+  border-radius:20px;
+ }
+
+ .art{
+  width:min(100%, 34vh);
+  height:min(34vh, 280px);
+  max-height:280px;
+  aspect-ratio:1/1;
+  justify-self:center;
+  align-self:center;
+ }
+
+ .details{
+  padding:2px 6px;
+ }
+
+ .eyebrow{
+  font-size:clamp(9px,.78vw,12px);
+  line-height:1.15;
+  gap:6px;
+ }
+
+ .bars{height:15px;}
+ .bars i{transform:scaleY(.8);}
+
+ .track{
+  font-size:clamp(23px,2.4vw,36px);
+  line-height:1.05;
+  margin:7px 0 2px;
+ }
+
+ .artist{
+  font-size:clamp(14px,1.25vw,19px);
+  line-height:1.1;
+ }
+
+ .progress{
+  margin:10px 0 2px;
+ }
+
+ .rail{height:5px;}
+
+ .times{
+  font-size:10px;
+  margin-top:5px;
+ }
+
+ .controls{
+  gap:clamp(12px,1.5vw,20px);
+  margin:8px 0;
+ }
+
+ .play{
+  width:clamp(48px,4.4vw,60px);
+  height:clamp(48px,4.4vw,60px);
+ }
+
+ .play svg{width:25px;height:25px;}
+ .icon-btn{padding:6px;}
+ .icon-btn svg{width:19px;height:19px;}
+
+ .bottom{
+  gap:8px;
+  padding:7px 10px;
+ }
+
+ .bottom svg{width:16px;height:16px;}
+
+ .status{
+  font-size:11px;
+  line-height:1.1;
+  margin-top:5px;
+  min-height:12px;
+ }
+
+ .up-next{
+  gap:8px;
+  margin-top:6px;
+  padding:6px 8px;
+  border-radius:11px;
+ }
+
+ .next-cover{
+  width:36px;
+  height:36px;
+ }
+
+ .next-label{
+  font-size:9px;
+  margin-bottom:2px;
+  letter-spacing:1px;
+ }
+
+ .next-title{font-size:12px;line-height:1.1;}
+ .next-artist{font-size:11px;margin-top:2px;line-height:1.1;}
+
+ .footer{
+  font-size:10px;
+  padding-top:4px;
+ }
+
+}
+
+/* Extra-short browser viewports: compress controls further. */
+@media screen and (min-width:701px) and (max-width:1599px) and (max-height:650px){
+
+ .main{padding:3px 10px;}
+
+ .desktop-brand{
+  font-size:27px;
+  margin-bottom:3px;
+ }
+
+ .player{
+  padding:7px;
+  gap:9px;
+ }
+
+ .art{
+  width:min(100%, 29vh);
+  height:min(29vh, 190px);
+  max-height:190px;
+ }
+
+ .track{font-size:22px;margin:5px 0 2px;}
+ .progress{margin:7px 0 2px;}
+ .controls{margin:5px 0;gap:12px;}
+ .play{width:44px;height:44px;}
+ .play svg{width:22px;height:22px;}
+ .bottom{padding:6px 9px;}
+ .status{margin-top:3px;min-height:10px;}
+ .up-next{margin-top:4px;padding:5px 7px;}
+ .next-cover{width:31px;height:31px;}
+ .footer{padding-top:2px;}
+
+}
+
+
+/* ==========================================
+   COMPUTER / NOTEBOOK OVERRIDE
+   Desktop pointer detection, not width alone.
+   Keeps touch-first mobile/tablet and TV styles.
+========================================== */
+
+@media screen and (min-width:701px) and (hover:hover) and (pointer:fine){
+
+ .main{
+  width:100%;
+  min-height:100vh;
+  min-height:100dvh;
+  padding:clamp(8px,1.2vh,18px) clamp(14px,2.2vw,38px);
+  justify-content:center;
+  align-items:center;
+ }
+
+ .desktop-brand{
+  font-size:clamp(34px,3vw,56px);
+  line-height:1;
+  margin:0 auto clamp(8px,1.1vh,14px);
+ }
+
+ .center{
+  width:100%;
+  min-width:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+ }
+
+ .player{
+  width:min(94vw,1500px);
+  max-width:1500px;
+  min-width:0;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(14px,2vw,30px);
+  padding:clamp(12px,1.5vw,24px);
+  border-radius:24px;
+ }
+
+ .art{
+  width:min(100%, calc(100dvh - 245px));
+  height:auto;
+  max-height:none;
+  aspect-ratio:1/1;
+  justify-self:center;
+  align-self:center;
+  border-radius:18px;
+ }
+
+ .details{
+  min-width:0;
+  padding:clamp(4px,1vh,12px) clamp(6px,1vw,14px);
+ }
+
+ .eyebrow{
+  font-size:clamp(10px,.85vw,14px);
+  gap:8px;
+ }
+
+ .track{
+  font-size:clamp(26px,2.7vw,48px);
+  line-height:1.08;
+  margin:clamp(8px,1.5vh,16px) 0 4px;
+ }
+
+ .artist{
+  font-size:clamp(16px,1.5vw,25px);
+ }
+
+ .progress{
+  margin:clamp(12px,2vh,24px) 0 4px;
+ }
+
+ .times{
+  font-size:11px;
+  margin-top:7px;
+ }
+
+ .controls{
+  gap:clamp(16px,2vw,30px);
+  margin:clamp(10px,1.8vh,20px) 0;
+ }
+
+ .play{
+  width:clamp(58px,4.8vw,78px);
+  height:clamp(58px,4.8vw,78px);
+ }
+
+ .play svg{width:30px;height:30px;}
+ .icon-btn svg{width:23px;height:23px;}
+
+ .bottom{
+  gap:10px;
+  padding:clamp(9px,1.2vh,14px) 14px;
+ }
+
+ .bottom svg{width:18px;height:18px;}
+
+ .status{
+  font-size:12px;
+  margin-top:clamp(6px,1vh,12px);
+  min-height:15px;
+ }
+
+ .up-next{
+  gap:10px;
+  margin-top:clamp(7px,1vh,13px);
+  padding:9px 11px;
+  border-radius:13px;
+ }
+
+ .next-cover{
+  width:clamp(40px,3.2vw,55px);
+  height:clamp(40px,3.2vw,55px);
+ }
+
+ .next-label{font-size:10px;margin-bottom:3px;}
+ .next-title{font-size:clamp(12px,.9vw,15px);}
+ .next-artist{font-size:clamp(11px,.8vw,13px);margin-top:3px;}
+
+ .footer{
+  font-size:10px;
+  padding-top:6px;
+ }
+
+}
+
+/* Short desktop/notebook viewports: fit the artwork to available height. */
+@media screen and (min-width:701px) and (hover:hover) and (pointer:fine) and (max-height:800px){
+
+ .main{padding-top:5px;padding-bottom:5px;}
+
+ .desktop-brand{
+  font-size:clamp(29px,2.5vw,42px);
+  margin-bottom:5px;
+ }
+
+ .player{
+  padding:10px;
+  gap:clamp(10px,1.3vw,18px);
+ }
+
+ .art{
+  width:min(100%, calc(100dvh - 205px));
+ }
+
+ .track{margin:7px 0 3px;}
+ .progress{margin:10px 0 3px;}
+ .controls{margin:7px 0;}
+ .play{width:54px;height:54px;}
+ .play svg{width:25px;height:25px;}
+ .bottom{padding:7px 10px;}
+ .status{margin-top:4px;min-height:12px;}
+ .up-next{margin-top:5px;padding:6px 8px;}
+ .next-cover{width:35px;height:35px;}
+ .footer{padding-top:3px;}
+
+}
+
 </style>
 </head>
 
@@ -928,8 +1219,30 @@ button:focus-visible{
 
 <div class="controls">
 
+<button class="icon-btn" id="refresh"
+ aria-label="Refresh song information"
+ title="Refresh song information">
+
+<svg viewBox="0 0 24 24" fill="none"
+ stroke="currentColor" stroke-width="2">
+ <path d="M20 7v5h-5M4 17v-5h5M5.7 9A7 7 0 0 1 18 6l2 1M4 17l2 1a7 7 0 0 0 12.3-3"/>
+</svg>
+
+</button>
+
+<button class="play" id="play" aria-label="Play live radio">
+
+<svg id="playIcon" viewBox="0 0 24 24" fill="currentColor">
+ <path d="M8 5v14l11-7z"/>
+</svg>
+
+</button>
+
+<!-- Google Cast button: Refresh -> Play -> Cast -> Share -->
 <button class="icon-btn" id="castControl"
- aria-label="Cast to device" title="Google Cast">
+ aria-label="Cast to device"
+ title="Google Cast"
+ style="display:none">
 
 <svg viewBox="0 0 24 24" fill="none"
  stroke="currentColor" stroke-width="2">
@@ -940,12 +1253,6 @@ button:focus-visible{
  <path d="M21 6v12a2 2 0 0 1-2 2h-1"/>
 </svg>
 
-</button>
-
-<button class="play" id="play" aria-label="Play live radio">
- <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor">
-  <path d="M8 5v14l11-7z"/>
- </svg>
 </button>
 
 <button class="icon-btn" id="shareControl"
@@ -963,18 +1270,43 @@ button:focus-visible{
 
 </div>
 
-<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="bottom">
+
+<svg viewBox="0 0 24 24" fill="none"
+ stroke="currentColor" stroke-width="2" aria-hidden="true">
+ <path d="M11 5 6 9H3v6h3l5 4zM15 9a5 5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/>
+</svg>
+
+<input id="volume" class="volume"
+ type="range" min="0" max="100" value="75"
+ aria-label="Volume">
+
+<span style="font-size:11px;color:#cad0df">LIVE</span>
+
+</div>
+
+<div id="status" class="status" role="status">
+ Press Play to listen live
+</div>
 
 <div class="up-next" aria-label="Next song">
 
-<img id="nextCover" class="next-cover" alt="Next track artwork">
+<img id="nextCover" class="next-cover"
+ alt="Next track artwork">
 
 <div class="next-info">
- <div class="next-label">UP NEXT</div>
- <div class="next-title" id="nextTitle">Coming up soon</div>
- <div class="next-artist" id="nextArtist">Stay tuned</div>
+
+<div class="next-label">UP NEXT</div>
+
+<div class="next-title" id="nextTitle">
+ Coming up soon
 </div>
 
+<div class="next-artist" id="nextArtist">
+ Stay tuned
+</div>
+
+</div>
 </div>
 
 </div>
@@ -993,60 +1325,61 @@ button:focus-visible{
 </audio>
 
 <script>
-const $ = id => document.getElementById(id);
-const audio = $('audio');
-const play = $('play');
 
-let songStart = 0;
-let songDuration = 0;
-let trackKey = '';
+const $=id=>document.getElementById(id);
+const audio=$('audio');
+const play=$('play');
 
-const RADIO_API =
+let songStart=0;
+let songDuration=0;
+let trackKey='';
+
+const RADIO_API=
 'https://artemis.streamerr.co/api/nowplaying/nodirbest_radio';
 
-const RADIO_STREAM =
-'https://artemis.streamerr.co/listen/nodirbest_radio/radio.mp3';
-
-const fallback = 'data:image/svg+xml;charset=utf-8,' +
+const fallback='data:image/svg+xml;charset=utf-8,'+
 encodeURIComponent(
-'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">' +
-'<defs><linearGradient id="g" x2="1" y2="1">' +
-'<stop stop-color="#152b44"/><stop offset="1" stop-color="#6d2e85"/>' +
-'</linearGradient></defs>' +
-'<rect width="800" height="800" fill="url(#g)"/>' +
-'<text x="400" y="355" text-anchor="middle" font-family="Arial" font-size="60" fill="#fff" font-weight="bold">NodirBest</text>' +
-'<text x="400" y="425" text-anchor="middle" font-family="Arial" font-size="55" fill="#fff">RADIO</text>' +
-'<text x="400" y="510" text-anchor="middle" font-family="Arial" font-size="24" fill="#ded3ee">THE BEST MUSIC, ALL THE TIME</text>' +
+'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">'+
+'<defs><linearGradient id="g" x2="1" y2="1">'+
+'<stop stop-color="#152b44"/><stop offset="1" stop-color="#6d2e85"/>'+
+'</linearGradient></defs>'+
+'<rect width="800" height="800" fill="url(#g)"/>'+
+'<text x="400" y="355" text-anchor="middle" font-family="Arial" font-size="60" fill="#fff" font-weight="bold">NodirBest</text>'+
+'<text x="400" y="425" text-anchor="middle" font-family="Arial" font-size="55" fill="#fff">RADIO</text>'+
+'<text x="400" y="510" text-anchor="middle" font-family="Arial" font-size="24" fill="#ded3ee">THE BEST MUSIC, ALL THE TIME</text>'+
 '</svg>'
 );
 
-$('art').src = fallback;
-$('nextCover').src = fallback;
+$('art').src=fallback;
+$('nextCover').src=fallback;
 
-function setStatus(message) {
- $('status').textContent = message;
-}
+function setPlayState(){
 
-function setPlayState() {
- const playing = !audio.paused;
+ const playing=!audio.paused;
 
  play.setAttribute(
   'aria-label',
-  playing ? 'Pause live radio' : 'Play live radio'
+  playing?'Pause live radio':'Play live radio'
  );
 
- $('playIcon').innerHTML = playing
-  ? '<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>'
-  : '<path d="M8 5v14l11-7z"/>';
+ $('playIcon').innerHTML=playing
+  ?'<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>'
+  :'<path d="M8 5v14l11-7z"/>';
 
- if ('mediaSession' in navigator) {
-  navigator.mediaSession.playbackState =
-   playing ? 'playing' : 'paused';
+ if('mediaSession' in navigator){
+  navigator.mediaSession.playbackState=
+   playing?'playing':'paused';
  }
+
 }
 
-play.addEventListener('click', async () => {
- if (!audio.paused) {
+function setStatus(t){
+ $('status').textContent=t;
+}
+
+play.addEventListener('click',async()=>{
+
+ if(!audio.paused){
   audio.pause();
   setStatus('Paused');
   return;
@@ -1054,277 +1387,306 @@ play.addEventListener('click', async () => {
 
  setStatus('Connecting to live radio…');
 
- try {
+ try{
   await audio.play();
   setStatus('You are listening live');
- } catch (error) {
-  console.error('Audio playback error:', error);
+ }catch(e){
   setStatus('Playback could not start. Please try again.');
  }
+
 });
 
-audio.volume = 1;
+audio.volume=.75;
 
-audio.addEventListener('play', setPlayState);
-audio.addEventListener('pause', setPlayState);
+$('volume').addEventListener('input',e=>{
+ audio.volume=Number(e.target.value)/100;
+});
 
-audio.addEventListener('playing', () => {
+audio.addEventListener('play',setPlayState);
+audio.addEventListener('pause',setPlayState);
+
+audio.addEventListener('playing',()=>{
  setStatus('You are listening live');
 });
 
-audio.addEventListener('waiting', () => {
+audio.addEventListener('waiting',()=>{
  setStatus('Buffering live radio…');
 });
 
-audio.addEventListener('error', () => {
+audio.addEventListener('error',()=>{
  setStatus('Stream unavailable. Please try again later.');
 });
 
-async function share() {
- const url = location.href;
+async function share(){
 
- try {
-  if (navigator.share) {
+ const url=location.href;
+
+ try{
+
+  if(navigator.share){
    await navigator.share({
-    title: 'NodirBest Radio',
-    text: 'Listen live to NodirBest Radio',
+    title:'NodirBest Radio',
+    text:'Listen live to NodirBest Radio',
     url
    });
-  } else if (navigator.clipboard) {
+
+  }else if(navigator.clipboard){
+
    await navigator.clipboard.writeText(url);
    setStatus('Link copied!');
-  } else {
-   setStatus('Share this page: ' + url);
+
+  }else{
+
+   setStatus('Share this page: '+url);
+
   }
- } catch (error) {
-  if (error.name !== 'AbortError') {
+
+ }catch(e){
+
+  if(e.name!=='AbortError'){
    setStatus('Unable to share right now');
   }
+
  }
+
 }
 
-$('shareControl').addEventListener('click', share);
+$('shareControl').addEventListener('click',share);
 
-function clock(n) {
- n = Math.max(0, Math.floor(n));
- return Math.floor(n / 60) + ':' +
-  String(n % 60).padStart(2, '0');
+function clock(n){
+
+ n=Math.max(0,Math.floor(n));
+
+ return Math.floor(n/60)+':'+
+ String(n%60).padStart(2,'0');
+
 }
 
-function tick() {
- if (!songStart || !songDuration) {
-  $('progress').style.width = '0%';
-  $('elapsed').textContent = 'LIVE';
-  $('duration').textContent = 'LIVE';
+function tick(){
+
+ if(!songStart||!songDuration){
+
+  $('progress').style.width='0%';
+  $('elapsed').textContent='LIVE';
+  $('duration').textContent='LIVE';
+
   return;
+
  }
 
- const elapsed = Math.max(
+ let elapsed=Math.max(
   0,
-  Math.floor(Date.now() / 1000 - songStart)
+  Math.floor(Date.now()/1000-songStart)
  );
 
- $('progress').style.width =
-  Math.min(100, elapsed / songDuration * 100) + '%';
+ $('progress').style.width=
+  Math.min(100,elapsed/songDuration*100)+'%';
 
- $('elapsed').textContent = clock(elapsed);
- $('duration').textContent = clock(songDuration);
+ $('elapsed').textContent=clock(elapsed);
+ $('duration').textContent=clock(songDuration);
+
 }
 
-function updateNextSong(data) {
- const song = data.playing_next && data.playing_next.song;
+function updateNextSong(data){
 
- if (!song) {
-  $('nextTitle').textContent = 'Coming up soon';
-  $('nextArtist').textContent = 'Stay tuned';
-  $('nextCover').src = fallback;
+ const song=data.playing_next&&data.playing_next.song;
+
+ if(!song){
+
+  $('nextTitle').textContent='Coming up soon';
+  $('nextArtist').textContent='Stay tuned';
+  $('nextCover').src=fallback;
+
   return;
+
  }
 
- $('nextTitle').textContent = song.title || 'Coming up soon';
- $('nextArtist').textContent = song.artist || 'Stay tuned';
- $('nextCover').src = song.art || fallback;
+ $('nextTitle').textContent=song.title||'Coming up soon';
+ $('nextArtist').textContent=song.artist||'Stay tuned';
+ $('nextCover').src=song.art||fallback;
+
 }
 
-$('nextCover').addEventListener('error', () => {
- if ($('nextCover').src !== fallback) {
-  $('nextCover').src = fallback;
+$('nextCover').addEventListener('error',()=>{
+
+ if($('nextCover').src!==fallback){
+  $('nextCover').src=fallback;
  }
+
 });
 
-async function update() {
- try {
-  const response = await fetch(
+async function update(){
+
+ try{
+
+  const response=await fetch(
    RADIO_API,
-   { cache: 'no-store' }
+   {cache:'no-store'}
   );
 
-  if (!response.ok) {
-   throw Error('Metadata unavailable: HTTP ' + response.status);
+  if(!response.ok){
+   throw Error('Metadata unavailable: HTTP '+response.status);
   }
 
-  const data = await response.json();
+  const data=await response.json();
 
   updateNextSong(data);
 
-  const now = data.now_playing;
+  const now=data.now_playing;
 
-  if (!now || !now.song) return;
+  if(!now||!now.song)return;
 
-  const song = now.song;
+  const song=now.song;
 
-  const key = (song.id || song.text || '') + '|' +
-   (song.art || '');
+  const key=(song.id||song.text||'')+'|'+
+   (song.art||'');
 
-  if (key !== trackKey) {
-   trackKey = key;
+  if(key!==trackKey){
 
-   $('title').textContent =
-    song.title || song.text || 'NodirBest Radio';
+   trackKey=key;
 
-   $('artist').textContent =
-    song.artist || 'Live Radio';
+   $('title').textContent=
+    song.title||song.text||'NodirBest Radio';
 
-   const img = song.art || fallback;
+   $('artist').textContent=
+    song.artist||'Live Radio';
 
-   $('art').src = img;
+   const img=song.art||fallback;
 
-   $('bg').style.backgroundImage =
-    'url("' + img.replace(/["\\]/g, '') + '")';
+   $('art').src=img;
 
-   $('artBrand').style.display =
-    song.art ? 'none' : 'block';
+   $('bg').style.backgroundImage=
+    'url("'+img.replace(/["\\]/g,'')+'")';
 
-   if ('mediaSession' in navigator &&
-       'MediaMetadata' in window) {
-    navigator.mediaSession.metadata =
+   $('artBrand').style.display=
+    song.art?'none':'block';
+
+   if(
+    'mediaSession' in navigator &&
+    'MediaMetadata' in window
+   ){
+
+    navigator.mediaSession.metadata=
      new MediaMetadata({
-      title: song.title || song.text || 'NodirBest Radio',
-      artist: song.artist || 'Live Radio',
-      album: song.album || 'NodirBest Radio',
-      artwork: song.art
-       ? [{ src: song.art, sizes: '512x512', type: 'image/jpeg' }]
-       : []
+
+      title:song.title||song.text||'NodirBest Radio',
+
+      artist:song.artist||'Live Radio',
+
+      album:song.album||'NodirBest Radio',
+
+      artwork:song.art
+       ?[{src:song.art,sizes:'512x512',type:'image/jpeg'}]
+       :[]
+
      });
+
    }
+
   }
 
-  songStart = Number(now.played_at) || 0;
-  songDuration = Number(now.duration) || 0;
+  songStart=Number(now.played_at)||0;
+  songDuration=Number(now.duration)||0;
 
   tick();
 
- } catch (error) {
-  console.warn('NodirBest Radio metadata unavailable:', error);
+ }catch(error){
+
+  console.warn(
+   'NodirBest Radio metadata unavailable:',
+   error
+  );
+
  }
+
 }
 
-$('art').addEventListener('error', () => {
- if ($('art').src !== fallback) {
-  $('art').src = fallback;
-  $('artBrand').style.display = 'block';
+$('art').addEventListener('error',()=>{
+
+ if($('art').src!==fallback){
+
+  $('art').src=fallback;
+  $('artBrand').style.display='block';
+
  }
+
 });
 
-if ('mediaSession' in navigator) {
+$('refresh').addEventListener('click',update);
+
+if('mediaSession' in navigator){
+
  navigator.mediaSession.setActionHandler(
   'play',
-  () => audio.play().catch(() => {})
+  ()=>audio.play().catch(()=>{})
  );
 
  navigator.mediaSession.setActionHandler(
   'pause',
-  () => audio.pause()
+  ()=>audio.pause()
  );
+
 }
 
 update();
-setInterval(update, 15000);
-setInterval(tick, 1000);
+
+setInterval(update,15000);
+setInterval(tick,1000);
+
 </script>
 
-<!-- GOOGLE CAST -->
+<!-- Google Cast controls -->
 <script>
-(function () {
+(function() {
  const castButton = document.getElementById('castControl');
 
- let castInitialized = false;
-
- castButton.style.display = 'grid';
-
- castButton.onclick = function () {
-  setStatus('Google Cast is not ready. Please try again.');
- };
-
- window.initNodirBestCast = function (isAvailable) {
-  if (
-   !isAvailable ||
-   !window.cast ||
-   !window.cast.framework ||
-   castInitialized
-  ) {
+ window.initNodirBestCast = function(isAvailable) {
+  if (!isAvailable || !window.cast || !window.cast.framework) {
    return;
   }
 
-  castInitialized = true;
-
-  const context =
-   cast.framework.CastContext.getInstance();
+  const context = cast.framework.CastContext.getInstance();
 
   context.setOptions({
    receiverApplicationId:
     chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID,
-
    autoJoinPolicy:
     chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED
   });
 
-  function updateCastButton() {
-   const state = context.getCastState();
-
-   const connected =
-    state === cast.framework.CastState.CONNECTED;
-
-   castButton.style.color =
-    connected ? '#1bea9c' : '#d7dbea';
-
-   castButton.title =
-    connected ? 'Disconnect Cast' : 'Google Cast';
-  }
+  castButton.style.display = 'grid';
 
   context.addEventListener(
    cast.framework.CastContextEventType.CAST_STATE_CHANGED,
-   updateCastButton
+   function(event) {
+    const connected =
+     event.castState === cast.framework.CastState.CONNECTED;
+
+    castButton.style.color =
+     connected ? '#1bea9c' : '#d7dbea';
+
+    castButton.title =
+     connected ? 'Disconnect Cast' : 'Google Cast';
+   }
   );
 
-  updateCastButton();
-
-  castButton.onclick = async function () {
+  castButton.addEventListener('click', async function() {
    try {
-    let session = context.getCurrentSession();
+    const currentSession = context.getCurrentSession();
 
-    if (session) {
+    if (currentSession) {
      await context.endCurrentSession(true);
-     setStatus('Disconnected from Chromecast');
      return;
     }
 
-    setStatus('Connecting to Chromecast…');
-
-    await context.requestSession();
-
-    session = context.getCurrentSession();
-
-    if (!session) {
-     throw new Error('Cast session was not created');
-    }
+    const session = await context.requestSession();
+    if (!session) return;
 
     const mediaInfo = new chrome.cast.media.MediaInfo(
-     RADIO_STREAM,
+     audio.currentSrc || audio.src,
      'audio/mpeg'
     );
 
-    mediaInfo.contentType = 'audio/mpeg';
     mediaInfo.streamType =
      chrome.cast.media.StreamType.LIVE;
 
@@ -1332,49 +1694,43 @@ setInterval(tick, 1000);
      new chrome.cast.media.GenericMediaMetadata();
 
     mediaInfo.metadata.title = 'NodirBest Radio';
-    mediaInfo.metadata.artist =
-     'The best music, all the time!';
+    mediaInfo.metadata.artist = 'The best music, all the time!';
 
     const request =
      new chrome.cast.media.LoadRequest(mediaInfo);
 
-    request.autoplay = true;
-
-    setStatus('Loading NodirBest Radio on Chromecast…');
-
     await session.loadMedia(request);
+    setStatus('Playing on Chromecast');
 
-    setStatus('NodirBest Radio is playing on Chromecast');
-
-   } catch (error) {
-    console.error('Google Cast error:', error);
-
-    setStatus(
-     'Cast failed: ' +
-     (error.message || 'Please try again.')
-    );
+   } catch(error) {
+    console.warn('Google Cast:', error);
+    setStatus('Unable to connect to Cast device');
    }
-  };
+  });
  };
 
  if (typeof window.nodirBestCastAvailable === 'boolean') {
-  window.initNodirBestCast(
-   window.nodirBestCastAvailable
-  );
+  window.initNodirBestCast(window.nodirBestCastAvailable);
  }
 })();
 </script>
 
-<!-- SERVICE WORKER -->
 <script>
-if ('serviceWorker' in navigator) {
- window.addEventListener('load', () => {
+
+if('serviceWorker' in navigator){
+
+ window.addEventListener('load',()=>{
+
   navigator.serviceWorker.register(
    '/service-worker.js'
   ).catch(console.warn);
+
  });
+
 }
+
 </script>
 
 </body>
 </html>
+

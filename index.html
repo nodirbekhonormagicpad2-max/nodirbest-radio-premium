@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -15,6 +16,17 @@
 <meta name="apple-mobile-web-app-title" content="NodirBest Radio">
 
 <title>NodirBest Radio — Live</title>
+
+<!-- Google Cast Sender SDK -->
+<script>
+window.__onGCastApiAvailable = function(isAvailable) {
+  window.nodirBestCastAvailable = isAvailable;
+  if (typeof window.initNodirBestCast === 'function') {
+    window.initNodirBestCast(isAvailable);
+  }
+};
+</script>
+<script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
 
 <style>
 :root{
@@ -1226,6 +1238,23 @@ and (max-height:800px){
 
 </button>
 
+<!-- Google Cast button: Refresh -> Play -> Cast -> Share -->
+<button class="icon-btn" id="castControl"
+ aria-label="Cast to device"
+ title="Google Cast"
+ style="display:none">
+
+<svg viewBox="0 0 24 24" fill="none"
+ stroke="currentColor" stroke-width="2">
+ <path d="M2 17v3h3"/>
+ <path d="M2 12a8 8 0 0 1 8 8"/>
+ <path d="M2 7a13 13 0 0 1 13 13"/>
+ <path d="M19 4H5a2 2 0 0 0-2 2"/>
+ <path d="M21 6v12a2 2 0 0 1-2 2h-1"/>
+</svg>
+
+</button>
+
 <button class="icon-btn" id="shareControl"
  aria-label="Share radio" title="Share">
 
@@ -1606,6 +1635,86 @@ setInterval(tick,1000);
 
 </script>
 
+<!-- Google Cast controls -->
+<script>
+(function() {
+ const castButton = document.getElementById('castControl');
+
+ window.initNodirBestCast = function(isAvailable) {
+  if (!isAvailable || !window.cast || !window.cast.framework) {
+   return;
+  }
+
+  const context = cast.framework.CastContext.getInstance();
+
+  context.setOptions({
+   receiverApplicationId:
+    chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID,
+   autoJoinPolicy:
+    chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED
+  });
+
+  castButton.style.display = 'grid';
+
+  context.addEventListener(
+   cast.framework.CastContextEventType.CAST_STATE_CHANGED,
+   function(event) {
+    const connected =
+     event.castState === cast.framework.CastState.CONNECTED;
+
+    castButton.style.color =
+     connected ? '#1bea9c' : '#d7dbea';
+
+    castButton.title =
+     connected ? 'Disconnect Cast' : 'Google Cast';
+   }
+  );
+
+  castButton.addEventListener('click', async function() {
+   try {
+    const currentSession = context.getCurrentSession();
+
+    if (currentSession) {
+     await context.endCurrentSession(true);
+     return;
+    }
+
+    const session = await context.requestSession();
+    if (!session) return;
+
+    const mediaInfo = new chrome.cast.media.MediaInfo(
+     audio.currentSrc || audio.src,
+     'audio/mpeg'
+    );
+
+    mediaInfo.streamType =
+     chrome.cast.media.StreamType.LIVE;
+
+    mediaInfo.metadata =
+     new chrome.cast.media.GenericMediaMetadata();
+
+    mediaInfo.metadata.title = 'NodirBest Radio';
+    mediaInfo.metadata.artist = 'The best music, all the time!';
+
+    const request =
+     new chrome.cast.media.LoadRequest(mediaInfo);
+
+    await session.loadMedia(request);
+    setStatus('Playing on Chromecast');
+
+   } catch(error) {
+    console.warn('Google Cast:', error);
+    setStatus('Unable to connect to Cast device');
+   }
+  });
+ };
+
+ if (typeof window.nodirBestCastAvailable === 'boolean') {
+  window.initNodirBestCast(window.nodirBestCastAvailable);
+ }
+})();
+</script>
+
 <script>
 
 if('serviceWorker' in navigator){
@@ -1624,3 +1733,4 @@ if('serviceWorker' in navigator){
 
 </body>
 </html>
+

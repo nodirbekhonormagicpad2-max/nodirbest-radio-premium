@@ -256,8 +256,6 @@ button:focus-visible{
  margin-top:10px;
 }
 
-/* CAST LEFT - PLAY CENTER - SHARE RIGHT */
-
 .controls{
  display:grid;
  grid-template-columns:1fr 1fr 1fr;
@@ -314,13 +312,7 @@ button:focus-visible{
 
 .play:hover{transform:scale(1.04)}
 
-/* STATUS TEXT HIDDEN */
-
-.status{
- display:none !important;
-}
-
-/* ENLARGED UP NEXT */
+.status{display:none !important}
 
 .up-next{
  display:flex;
@@ -380,7 +372,7 @@ button:focus-visible{
  width:100%;
 }
 
-/* LARGE TV */
+/* LARGE TV - ORIGINAL DESIGN UNCHANGED */
 
 @media screen and (min-width:1600px){
  .main{padding:3vh 4vw}
@@ -417,17 +409,13 @@ button:focus-visible{
   gap:26px;
  }
 
- .next-cover{
-  width:115px;
-  height:115px;
- }
-
+ .next-cover{width:115px;height:115px}
  .next-label{font-size:17px}
  .next-title{font-size:28px}
  .next-artist{font-size:22px}
 }
 
-/* NOTEBOOK */
+/* NOTEBOOK - ORIGINAL DESIGN */
 
 @media screen and (min-width:701px) and (max-width:1599px){
  .main{
@@ -477,8 +465,6 @@ button:focus-visible{
  .icon-btn{width:42px;height:42px}
  .icon-btn svg{width:22px;height:22px}
 
- /* UP NEXT BIGGER ON NOTEBOOK */
-
  .up-next{
   margin-top:14px;
   padding:17px;
@@ -486,19 +472,10 @@ button:focus-visible{
   gap:16px;
  }
 
- .next-cover{
-  width:70px;
-  height:70px;
- }
-
- .next-label{
-  font-size:13px;
-  margin-bottom:6px;
- }
-
+ .next-cover{width:70px;height:70px}
+ .next-label{font-size:13px;margin-bottom:6px}
  .next-title{font-size:19px}
  .next-artist{font-size:16px;margin-top:5px}
-
  .footer{padding-top:7px}
 }
 
@@ -512,10 +489,7 @@ button:focus-visible{
   margin-bottom:7px;
  }
 
- .player{
-  padding:11px;
-  gap:12px;
- }
+ .player{padding:11px;gap:12px}
 
  .art{
   max-height:min(38vh,calc(100dvh - 270px));
@@ -531,8 +505,6 @@ button:focus-visible{
  .play{width:58px;height:58px}
  .play svg{width:27px;height:27px}
 
- /* KEEP UP NEXT LARGE */
-
  .up-next{
   margin-top:12px;
   padding:13px;
@@ -540,17 +512,243 @@ button:focus-visible{
   gap:13px;
  }
 
- .next-cover{
-  width:60px;
-  height:60px;
- }
-
+ .next-cover{width:60px;height:60px}
  .next-label{font-size:12px}
  .next-title{font-size:17px}
  .next-artist{font-size:14px}
 }
 
-/* MOBILE */
+/* ==================================================
+   DESKTOP FULL SCREEN LAYOUT
+   ONLY COMPUTER AND LAPTOP
+   MOBILE AND LG TV RULES ARE NOT CHANGED
+================================================== */
+
+@media screen and (min-width:701px)
+ and (hover:hover)
+ and (pointer:fine){
+
+ html,body{
+  width:100%;
+  min-height:100%;
+  margin:0;
+ }
+
+ body{
+  min-height:100dvh;
+  overflow-x:hidden;
+ }
+
+ .app{
+  width:100%;
+  min-height:100dvh;
+ }
+
+ .main{
+  width:100%;
+  height:100dvh;
+  min-height:0;
+  padding:clamp(10px,2vh,22px) clamp(14px,2vw,32px);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:stretch;
+  gap:clamp(8px,1.5vh,16px);
+ }
+
+ .desktop-brand{
+  flex:none;
+  width:100%;
+  margin:0 auto;
+  text-align:center;
+  justify-content:center;
+  font-size:clamp(35px,3.5vw,65px);
+  line-height:1;
+ }
+
+ .center{
+  width:100%;
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+ }
+
+ .player{
+  width:100%;
+  max-width:none;
+  height:100%;
+  min-height:0;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  align-items:stretch;
+  gap:clamp(18px,2.5vw,42px);
+  padding:clamp(14px,2vh,26px);
+  border-radius:26px;
+ }
+
+ .art{
+  width:100%;
+  height:100%;
+  max-height:none;
+  min-height:0;
+  aspect-ratio:auto;
+  align-self:stretch;
+ }
+
+ .art img{
+  object-fit:contain;
+ }
+
+ .details{
+  width:100%;
+  height:100%;
+  min-height:0;
+  padding:clamp(8px,1.5vh,20px);
+  justify-content:center;
+  overflow:hidden;
+ }
+
+ .eyebrow{
+  font-size:clamp(11px,1vw,17px);
+ }
+
+ .track{
+  font-size:clamp(27px,3vw,58px);
+  margin:clamp(10px,2vh,22px) 0 5px;
+ }
+
+ .artist{
+  font-size:clamp(16px,1.5vw,26px);
+ }
+
+ .progress{
+  margin:clamp(15px,3vh,35px) 0 5px;
+ }
+
+ .rail{height:7px}
+
+ .controls{
+  margin:clamp(12px,2.5vh,28px) 0;
+  gap:clamp(16px,2vw,35px);
+ }
+
+ .play{
+  width:clamp(62px,6vw,90px);
+  height:clamp(62px,6vw,90px);
+ }
+
+ .play svg{
+  width:clamp(28px,3vw,40px);
+  height:clamp(28px,3vw,40px);
+ }
+
+ .icon-btn{
+  width:clamp(42px,4vw,58px);
+  height:clamp(42px,4vw,58px);
+ }
+
+ .icon-btn svg{
+  width:clamp(23px,2.3vw,32px);
+  height:clamp(23px,2.3vw,32px);
+ }
+
+ .up-next{
+  flex:none;
+  width:100%;
+  min-height:clamp(75px,13vh,125px);
+  margin-top:clamp(8px,1.5vh,17px);
+  padding:clamp(10px,1.5vw,20px);
+  gap:clamp(12px,1.5vw,22px);
+ }
+
+ .next-cover{
+  width:clamp(55px,7vw,95px);
+  height:clamp(55px,7vw,95px);
+ }
+
+ .next-label{
+  font-size:clamp(11px,1vw,15px);
+  margin-bottom:5px;
+ }
+
+ .next-title{
+  font-size:clamp(16px,1.5vw,23px);
+ }
+
+ .next-artist{
+  font-size:clamp(13px,1.2vw,19px);
+  margin-top:4px;
+ }
+
+ .footer{
+  flex:none;
+  width:100%;
+  padding:0 0 2px;
+  font-size:11px;
+ }
+}
+
+/* SHORT COMPUTER / LAPTOP SCREEN */
+
+@media screen and (min-width:701px)
+ and (hover:hover)
+ and (pointer:fine)
+ and (max-height:750px){
+
+ .main{
+  padding:6px 14px;
+  gap:6px;
+ }
+
+ .desktop-brand{
+  font-size:clamp(27px,2.8vw,43px);
+ }
+
+ .player{
+  padding:10px;
+  gap:14px;
+ }
+
+ .details{
+  padding:5px 8px;
+ }
+
+ .track{
+  font-size:clamp(23px,2.4vw,38px);
+  margin:8px 0 3px;
+ }
+
+ .progress{margin:10px 0 3px}
+
+ .controls{margin:8px 0}
+
+ .play{
+  width:55px;
+  height:55px;
+ }
+
+ .play svg{
+  width:25px;
+  height:25px;
+ }
+
+ .up-next{
+  min-height:65px;
+  margin-top:7px;
+  padding:8px 12px;
+ }
+
+ .next-cover{
+  width:48px;
+  height:48px;
+ }
+
+ .next-title{font-size:16px}
+ .next-artist{font-size:13px}
+}
+
+/* MOBILE - ORIGINAL DESIGN UNCHANGED */
 
 @media screen and (max-width:700px){
  .main{
@@ -631,8 +829,6 @@ button:focus-visible{
  .play svg{width:31px;height:31px}
  .icon-btn{width:45px;height:45px}
 
- /* MOBILE UP NEXT */
-
  .up-next{
   margin-top:12px;
   padding:13px;
@@ -640,10 +836,7 @@ button:focus-visible{
   gap:13px;
  }
 
- .next-cover{
-  width:65px;
-  height:65px;
- }
+ .next-cover{width:65px;height:65px}
 
  .next-label{
   font-size:12px;
@@ -736,8 +929,7 @@ button:focus-visible{
 <div class="controls">
 
 <button class="icon-btn" id="castControl"
- aria-label="Cast to device"
- title="Google Cast">
+ aria-label="Cast to device" title="Google Cast">
 
 <svg viewBox="0 0 24 24" fill="none"
  stroke="currentColor" stroke-width="2">
@@ -771,7 +963,6 @@ button:focus-visible{
 
 </div>
 
-<!-- STATUS KEPT FOR ACCESSIBILITY AND JAVASCRIPT, HIDDEN VISUALLY -->
 <div id="status" class="status" role="status" aria-live="polite"></div>
 
 <div class="up-next" aria-label="Next song">

@@ -814,6 +814,175 @@ and (max-height:800px){
 
 }
 
+
+/* ==========================================
+   FINAL NOTEBOOK FIT — HEIGHT-FIRST LAYOUT
+   Applies only to desktop/notebook widths.
+   Mobile (<=700px) and TV (>=1600px) untouched.
+========================================== */
+
+@media screen and (min-width:701px) and (max-width:1599px) and (max-height:900px){
+
+ html,body{
+  min-height:100%;
+ }
+
+ .main{
+  min-height:100dvh;
+  padding:6px clamp(10px,1.4vw,20px);
+  justify-content:center;
+  gap:0;
+ }
+
+ .desktop-brand{
+  font-size:clamp(28px,3vw,44px);
+  line-height:1;
+  margin:0 auto 6px;
+ }
+
+ .player{
+  width:100%;
+  max-width:none;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(10px,1.3vw,18px);
+  padding:clamp(9px,1.1vw,15px);
+  border-radius:20px;
+ }
+
+ .art{
+  width:min(100%, 34vh);
+  height:min(34vh, 280px);
+  max-height:280px;
+  aspect-ratio:1/1;
+  justify-self:center;
+  align-self:center;
+ }
+
+ .details{
+  padding:2px 6px;
+ }
+
+ .eyebrow{
+  font-size:clamp(9px,.78vw,12px);
+  line-height:1.15;
+  gap:6px;
+ }
+
+ .bars{height:15px;}
+ .bars i{transform:scaleY(.8);}
+
+ .track{
+  font-size:clamp(23px,2.4vw,36px);
+  line-height:1.05;
+  margin:7px 0 2px;
+ }
+
+ .artist{
+  font-size:clamp(14px,1.25vw,19px);
+  line-height:1.1;
+ }
+
+ .progress{
+  margin:10px 0 2px;
+ }
+
+ .rail{height:5px;}
+
+ .times{
+  font-size:10px;
+  margin-top:5px;
+ }
+
+ .controls{
+  gap:clamp(12px,1.5vw,20px);
+  margin:8px 0;
+ }
+
+ .play{
+  width:clamp(48px,4.4vw,60px);
+  height:clamp(48px,4.4vw,60px);
+ }
+
+ .play svg{width:25px;height:25px;}
+ .icon-btn{padding:6px;}
+ .icon-btn svg{width:19px;height:19px;}
+
+ .bottom{
+  gap:8px;
+  padding:7px 10px;
+ }
+
+ .bottom svg{width:16px;height:16px;}
+
+ .status{
+  font-size:11px;
+  line-height:1.1;
+  margin-top:5px;
+  min-height:12px;
+ }
+
+ .up-next{
+  gap:8px;
+  margin-top:6px;
+  padding:6px 8px;
+  border-radius:11px;
+ }
+
+ .next-cover{
+  width:36px;
+  height:36px;
+ }
+
+ .next-label{
+  font-size:9px;
+  margin-bottom:2px;
+  letter-spacing:1px;
+ }
+
+ .next-title{font-size:12px;line-height:1.1;}
+ .next-artist{font-size:11px;margin-top:2px;line-height:1.1;}
+
+ .footer{
+  font-size:10px;
+  padding-top:4px;
+ }
+
+}
+
+/* Extra-short browser viewports: compress controls further. */
+@media screen and (min-width:701px) and (max-width:1599px) and (max-height:650px){
+
+ .main{padding:3px 10px;}
+
+ .desktop-brand{
+  font-size:27px;
+  margin-bottom:3px;
+ }
+
+ .player{
+  padding:7px;
+  gap:9px;
+ }
+
+ .art{
+  width:min(100%, 29vh);
+  height:min(29vh, 190px);
+  max-height:190px;
+ }
+
+ .track{font-size:22px;margin:5px 0 2px;}
+ .progress{margin:7px 0 2px;}
+ .controls{margin:5px 0;gap:12px;}
+ .play{width:44px;height:44px;}
+ .play svg{width:22px;height:22px;}
+ .bottom{padding:6px 9px;}
+ .status{margin-top:3px;min-height:10px;}
+ .up-next{margin-top:4px;padding:5px 7px;}
+ .next-cover{width:31px;height:31px;}
+ .footer{padding-top:2px;}
+
+}
+
 </style>
 </head>
 

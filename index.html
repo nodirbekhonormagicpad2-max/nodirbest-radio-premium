@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -703,6 +702,120 @@ button:focus-visible,input:focus-visible{
  }
 }
 
+/* ==================================================
+   DESKTOP FULL SCREEN FIX
+   ONLY COMPUTER AND LAPTOP
+   MOBILE AND LARGE SCREENS REMAIN UNCHANGED
+================================================== */
+
+@media screen
+ and (min-width:701px)
+ and (max-width:1599px)
+ and (hover:hover)
+ and (pointer:fine){
+
+ html,
+ body{
+  width:100%;
+  min-height:100dvh;
+ }
+
+ .app{
+  width:100%;
+  min-height:100dvh;
+ }
+
+ .main{
+  width:100%;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:clamp(10px,1.5vh,20px)
+          clamp(12px,1.6vw,26px);
+ }
+
+ .desktop-brand{
+  flex:0 0 auto;
+  width:100%;
+  margin:0 0 clamp(10px,1.5vh,20px);
+ }
+
+ .center{
+  width:100%;
+  flex:1 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+ }
+
+ .player{
+  width:100%;
+  max-width:none;
+  min-height:calc(100dvh - 100px);
+
+  display:grid;
+
+  grid-template-columns:
+   minmax(0,1fr)
+   minmax(0,1fr);
+
+  align-items:center;
+
+  gap:clamp(16px,2vw,32px);
+  padding:clamp(16px,2vw,30px);
+
+  border-radius:24px;
+ }
+
+ .art{
+  width:100%;
+  max-width:100%;
+  height:auto;
+
+  max-height:none;
+
+  aspect-ratio:1/1;
+
+  align-self:center;
+  justify-self:center;
+
+  border-radius:18px;
+ }
+
+ .art img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+ }
+
+ .details{
+  width:100%;
+  min-width:0;
+  align-self:center;
+  padding:clamp(10px,1.5vw,24px);
+ }
+
+ .footer{
+  flex:0 0 auto;
+  padding-top:8px;
+ }
+}
+
+/* FIT ARTWORK TO LAPTOP SCREEN HEIGHT */
+
+@media screen
+ and (min-width:701px)
+ and (max-width:1599px)
+ and (hover:hover)
+ and (pointer:fine){
+
+ .art{
+  width:min(100%,calc(100dvh - 170px));
+ }
+}
+
 /* ACCESSIBILITY */
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{
@@ -775,7 +888,7 @@ button:focus-visible,input:focus-visible{
 
 <button class="icon-btn" id="dislikeControl" type="button" aria-label="Dislike this song" aria-pressed="false" title="Dislike this song">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M10 15V5.5A2.5 2.5 0 0 1 12.5 3h5.2a2 2 0 0 1 2 1.6l1.2 6a2 2 0 0 1-2 2.4H14l.7 4.1a2.5 2.5 0 0 1-2.4 2.9L10 15Z"/>
+  <path d="M10 15V5.5A2.5 2.5 0 0 1 12.5 3h5.2a2 2 0 0 1 2 1.6l1.2 6a2 2 0 0 1-2 2.4H14l.7 4.1a2.5 2.5 0 0 1-4.9 2.9L10 15Z"/>
   <path d="M6 3H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
  </svg>
 </button>
@@ -974,7 +1087,7 @@ async function share(){
    setStatus('Share this page: '+url);
   }
  }catch(error){
-  if(error.name!=='AbortError'){
+  if(error.name!='AbortError'){
    setStatus('Unable to share right now');
   }
  }

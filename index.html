@@ -137,52 +137,55 @@ button:focus-visible,input:focus-visible{outline:3px solid #b48cff;outline-offse
  .request-heading{font-size:23px}.request-description{margin-bottom:16px}.request-field{margin:11px 0}
  .request-field input{height:48px;font-size:16px;scroll-margin-top:15px;scroll-margin-bottom:15px}.request-submit{height:48px;position:relative}
 }
-/* DESKTOP / LAPTOP HEIGHT FIX — only fine-pointer screens, 701–1599px.
-   Mobile and large-screen rules above are unchanged. */
-@media screen and (min-width:701px) and (max-width:1599px) and (hover:hover) and (pointer:fine){
- .main{height:100dvh;min-height:100dvh;justify-content:flex-start;align-items:stretch}
- .desktop-brand,.footer{flex:0 0 auto}
- .center{flex:1 1 0;min-height:0;align-items:stretch}
- .player{width:100%;max-width:none;min-height:0;height:100%;grid-template-rows:minmax(0,1fr);align-items:center}
- .art{width:100%;height:100%;max-height:none;min-height:0;aspect-ratio:auto;background:transparent}
- .art img{object-fit:contain}
- .details{max-height:100%;overflow-y:auto}
-}
 /* ACCESSIBILITY */
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
-/* DESKTOP / LAPTOP: fill the available browser viewport.
-   Mobile and coarse-pointer TV layouts keep their existing styles. */
+/* Desktop / laptop: fit the browser viewport, not a fixed monitor size.
+   Phones and coarse-pointer TV layouts retain the rules above. */
 @media screen and (min-width:701px) and (hover:hover) and (pointer:fine){
- html,body{width:100%;max-width:none;min-height:100%;margin:0}
- .app{width:100%;max-width:none;min-height:100vh;min-height:100dvh}
+ html,body{width:100%;height:100%;max-width:none;margin:0}
+ .app{width:100%;height:100vh;height:100dvh;min-height:0;max-width:none}
  .main{
-  width:100%;max-width:none;
-  height:100vh;height:100dvh;min-height:0;
-  display:flex;flex-direction:column;align-items:stretch;
-  justify-content:flex-start;
-  padding:clamp(8px,1.2vh,18px) clamp(10px,1.2vw,24px);
+  width:100%;height:100%;min-height:0;max-width:none;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  padding:clamp(4px,1vh,14px) clamp(6px,1vw,18px);
  }
- .desktop-brand{width:100%;flex:0 0 auto;margin:0 0 clamp(6px,1vh,14px)}
- .center{display:flex;flex:1 1 0;min-height:0;width:100%;min-width:0;align-items:stretch}
+ .desktop-brand{
+  flex:0 0 auto;width:100%;margin:0 0 clamp(4px,1vh,12px);
+  font-size:clamp(26px,min(3.2vw,5.5vh),76px);line-height:1;
+ }
+ .center{display:flex;flex:1 1 0;min-height:0;width:100%;align-items:stretch}
  .player{
-  width:100%;max-width:none;min-width:0;min-height:0;
-  align-self:stretch;
-  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
-  grid-template-rows:minmax(0,1fr);
-  align-items:center;
-  gap:clamp(12px,1.5vw,30px);
-  padding:clamp(10px,1.4vw,26px);
+  width:100%;max-width:none;min-width:0;min-height:0;height:100%;
+  grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);
+  grid-template-rows:minmax(0,1fr);align-items:center;
+  padding:clamp(6px,1.3vh,24px) clamp(8px,1.5vw,28px);
+  gap:clamp(10px,1.6vw,32px);border-radius:clamp(14px,2vw,32px);
  }
- .art{
-  width:100%;height:100%;min-height:0;max-height:none;
-  aspect-ratio:auto;background:transparent;
- }
+ .art{width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;background:transparent}
  .art img{width:100%;height:100%;object-fit:contain}
- .details{min-width:0;min-height:0;max-height:100%;overflow-y:auto}
- .footer{flex:0 0 auto}
+ .details{
+  min-width:0;min-height:0;max-height:100%;overflow-y:auto;
+  padding:clamp(3px,.7vh,12px) 6px;justify-content:center;
+ }
+ .eyebrow{font-size:clamp(10px,1.6vh,19px);gap:8px}
+ .track{font-size:clamp(22px,min(3.1vw,5.4vh),68px);line-height:1.1;margin:clamp(6px,1.8vh,22px) 0 4px}
+ .artist{font-size:clamp(15px,min(1.7vw,3vh),32px)}
+ .progress{margin:clamp(8px,2.4vh,30px) 0 4px}
+ .times{font-size:clamp(10px,1.5vh,16px);margin-top:5px}
+ .controls{gap:clamp(8px,1.6vw,28px);margin:clamp(8px,2vh,26px) 0}
+ .play{width:clamp(44px,8vh,100px);height:clamp(44px,8vh,100px)}
+ .play svg{width:45%;height:45%}
+ .icon-btn{padding:clamp(4px,.8vh,10px)}
+ .icon-btn svg{width:clamp(18px,3.2vh,34px);height:clamp(18px,3.2vh,34px)}
+ .bottom{padding:clamp(6px,1.3vh,17px) clamp(10px,1.3vw,22px);gap:10px}
+ .status{font-size:clamp(10px,1.5vh,16px);margin-top:clamp(4px,1vh,12px);min-height:0}
+ .up-next{margin-top:clamp(5px,1.2vh,15px);padding:clamp(5px,1vh,14px);gap:10px}
+ .next-cover{width:clamp(32px,6vh,70px);height:clamp(32px,6vh,70px)}
+ .next-title{font-size:clamp(12px,1.9vh,21px)}
+ .next-artist,.next-label{font-size:clamp(10px,1.4vh,16px)}
+ .footer{flex:0 0 auto;padding:clamp(2px,.6vh,8px) 0 0;font-size:clamp(9px,1.2vh,11px)}
 }
-
 </style>
 </head>
 <body>

@@ -16,17 +16,6 @@
 
 <title>NodirBest Radio — Live</title>
 
-<!-- GOOGLE CAST SENDER SDK -->
-<script>
-window.__onGCastApiAvailable = function(isAvailable) {
-  window.nodirBestCastAvailable = isAvailable;
-  if (typeof window.initNodirBestCast === 'function') {
-    window.initNodirBestCast(isAvailable);
-  }
-};
-</script>
-<script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
-
 <style>
 :root{
  color-scheme:dark;
@@ -298,16 +287,21 @@ select:focus-visible{
  padding:9px;
  display:grid;
  place-items:center;
+ transition:transform .2s ease,color .2s ease;
 }
 
 .icon-btn svg{width:25px;height:25px;}
 
-#castControl{
- display:none;
+/* REQUEST BUTTON */
+
+#requestControl{
+ display:grid;
+ color:var(--green);
 }
 
-#castControl.connected{
- color:var(--green);
+#requestControl:hover{
+ color:#ffffff;
+ transform:scale(1.08);
 }
 
 .bottom{
@@ -1065,21 +1059,23 @@ and (max-height:800px){
  </div>
 </div>
 
-<!-- NEW BUTTON ORDER: CAST / PLAY / SHARE -->
+<!-- REQUEST / PLAY / SHARE -->
 
 <div class="controls">
 
-<button class="icon-btn" id="castControl"
- aria-label="Cast to device"
- title="Google Cast">
+<button class="icon-btn"
+ id="requestControl"
+ aria-label="Request a song"
+ title="Request a Song">
 
 <svg viewBox="0 0 24 24" fill="none"
- stroke="currentColor" stroke-width="2">
- <path d="M2 17v3h3"/>
- <path d="M2 12a8 8 0 0 1 8 8"/>
- <path d="M2 7a13 13 0 0 1 13 13"/>
- <path d="M19 4H5a2 2 0 0 0-2 2"/>
- <path d="M21 6v12a2 2 0 0 1-2 2h-1"/>
+ stroke="currentColor" stroke-width="2"
+ stroke-linecap="round" stroke-linejoin="round">
+
+ <path d="M9 18V5l12-2v13"/>
+ <circle cx="6" cy="18" r="3"/>
+ <circle cx="18" cy="16" r="3"/>
+
 </svg>
 
 </button>
@@ -1170,6 +1166,7 @@ const play=$('play');
 let songStart=0;
 let songDuration=0;
 let trackKey='';
+
 let currentSong={
  title:'NodirBest Radio',
  artist:'The best music, all the time!',
@@ -1196,6 +1193,16 @@ encodeURIComponent(
 $('art').src=fallback;
 $('nextCover').src=fallback;
 
+/* REQUEST SONG */
+
+$('requestControl').addEventListener('click',()=>{
+
+ window.location.href='/song-request';
+
+});
+
+/* PLAY STATE */
+
 function setPlayState(){
 
  const playing=!audio.paused;
@@ -1220,6 +1227,8 @@ function setStatus(t){
  $('status').textContent=t;
 }
 
+/* PLAY / PAUSE */
+
 play.addEventListener('click',async()=>{
 
  if(!audio.paused){
@@ -1241,6 +1250,8 @@ play.addEventListener('click',async()=>{
 
 audio.volume=.75;
 
+/* VOLUME */
+
 $('volume').addEventListener('input',e=>{
  audio.volume=Number(e.target.value)/100;
 });
@@ -1259,6 +1270,8 @@ audio.addEventListener('waiting',()=>{
 audio.addEventListener('error',()=>{
  setStatus('Stream unavailable. Please try again later.');
 });
+
+/* SHARE */
 
 async function share(){
 
@@ -1296,6 +1309,8 @@ async function share(){
 
 $('shareControl').addEventListener('click',share);
 
+/* SONG CLOCK */
+
 function clock(n){
 
  n=Math.max(0,Math.floor(n));
@@ -1330,6 +1345,8 @@ function tick(){
 
 }
 
+/* UP NEXT */
+
 function updateNextSong(data){
 
  const song=data.playing_next&&data.playing_next.song;
@@ -1357,6 +1374,8 @@ $('nextCover').addEventListener('error',()=>{
  }
 
 });
+
+/* RADIO METADATA */
 
 async function update(){
 
@@ -1446,6 +1465,8 @@ async function update(){
 
 }
 
+/* ARTWORK FALLBACK */
+
 $('art').addEventListener('error',()=>{
 
  if($('art').src!==fallback){
@@ -1456,6 +1477,8 @@ $('art').addEventListener('error',()=>{
  }
 
 });
+
+/* MEDIA SESSION */
 
 if('mediaSession' in navigator){
 
@@ -1471,137 +1494,12 @@ if('mediaSession' in navigator){
 
 }
 
+/* START METADATA UPDATES */
+
 update();
 
 setInterval(update,15000);
 setInterval(tick,1000);
-
-</script>
-
-<!-- GOOGLE CAST -->
-<script>
-
-(function(){
-
- const castButton=$('castControl');
-
- let castInitialized=false;
-
- window.initNodirBestCast=function(isAvailable){
-
-  if(!isAvailable||!window.cast||!window.cast.framework){
-   return;
-  }
-
-  if(castInitialized)return;
-  castInitialized=true;
-
-  const context=
-   cast.framework.CastContext.getInstance();
-
-  context.setOptions({
-
-   receiverApplicationId:
-    chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID,
-
-   autoJoinPolicy:
-    chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED
-
-  });
-
-  castButton.style.display='grid';
-
-  context.addEventListener(
-   cast.framework.CastContextEventType.CAST_STATE_CHANGED,
-   function(event){
-
-    const connected=
-     event.castState===
-     cast.framework.CastState.CONNECTED;
-
-    castButton.classList.toggle('connected',connected);
-
-    castButton.title=
-     connected?'Disconnect Cast':'Google Cast';
-
-   }
-  );
-
-  castButton.addEventListener('click',async function(){
-
-   try{
-
-    const currentSession=
-     context.getCurrentSession();
-
-    if(currentSession){
-
-     await context.endCurrentSession(true);
-     return;
-
-    }
-
-    const session=await context.requestSession();
-
-    if(!session)return;
-
-    const mediaInfo=new chrome.cast.media.MediaInfo(
-     audio.currentSrc||audio.src,
-     'audio/mpeg'
-    );
-
-    mediaInfo.streamType=
-     chrome.cast.media.StreamType.LIVE;
-
-    /* MUSIC TRACK METADATA */
-
-    const metadata=
-     new chrome.cast.media.MusicTrackMediaMetadata();
-
-    metadata.title=currentSong.title;
-    metadata.artist=currentSong.artist;
-    metadata.albumName=currentSong.album;
-
-    if(currentSong.art){
-
-     metadata.images=[
-      new chrome.cast.Image(currentSong.art)
-     ];
-
-    }
-
-    mediaInfo.metadata=metadata;
-
-    const request=
-     new chrome.cast.media.LoadRequest(mediaInfo);
-
-    request.autoplay=true;
-
-    await session.loadMedia(request);
-
-    setStatus('Playing on Chromecast');
-
-   }catch(error){
-
-    console.warn('Google Cast:',error);
-
-    setStatus('Unable to connect to Cast device');
-
-   }
-
-  });
-
- };
-
- if(typeof window.nodirBestCastAvailable==='boolean'){
-
-  window.initNodirBestCast(
-   window.nodirBestCastAvailable
-  );
-
- }
-
-})();
 
 </script>
 

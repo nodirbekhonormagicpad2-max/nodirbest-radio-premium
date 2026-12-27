@@ -49,7 +49,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #b48cff;outline-offse
 .controls{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,30px);margin:25px 0 22px}
 .icon-btn{border:0;background:transparent;color:#d7dbea;padding:9px;display:grid;place-items:center;border-radius:50%;transition:color .18s,background .18s,transform .18s}
 .icon-btn svg{width:25px;height:25px}.icon-btn:hover{background:#ffffff12;transform:translateY(-1px)}
-.icon-btn.active-love{color:#ff4d8d;background:#ff4d8d18}.icon-btn.active-dislike{color:#a9b5cc;background:#a9b5cc18}
+.icon-btn.active-love{color:#ff4d8d;background:#ff4d8d18}
+
+/* SLEEP TIMER */
+.icon-btn.active-timer{color:var(--green);background:#1bea9c18}
+.timer-wrap{position:relative;display:grid;place-items:center}
+.timer-count{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;color:var(--green);font-weight:700;pointer-events:none}
+.timer-menu{position:absolute;z-index:15;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:170px;padding:10px;background:#182236;border:1px solid #ffffff35;border-radius:16px;box-shadow:0 12px 35px #0009;display:none}
+.timer-menu.open{display:block}
+.timer-heading{font-size:13px;font-weight:800;color:#e5eaf5;padding:6px 8px 9px}
+.timer-option{display:block;width:100%;border:0;background:transparent;color:#d7dbea;text-align:left;padding:9px 10px;border-radius:8px;font-size:14px}
+.timer-option:hover,.timer-option.selected{background:#1bea9c20;color:var(--green)}
+.timer-option.cancel{border-top:1px solid #ffffff20;border-radius:0 0 8px 8px;color:#ff9baa;margin-top:4px}
 .play{width:78px;height:78px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#101627;box-shadow:0 0 35px #ffffff4f}
 .play svg{width:34px;height:34px}.play:hover{transform:scale(1.04)}
 .bottom{display:flex;align-items:center;gap:14px;background:#ffffff0d;border:1px solid #ffffff20;border-radius:999px;padding:15px 19px;min-width:0;width:100%}
@@ -199,9 +210,25 @@ button:focus-visible,input:focus-visible{outline:3px solid #b48cff;outline-offse
 <div class="eyebrow"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span> NOW PLAYING ON NODIRBEST RADIO</div>
 <h1 class="track" id="title">NodirBest Radio</h1><div class="artist" id="artist">The best music, all the time!</div>
 <div class="progress"><div class="rail"><div class="fill" id="progress"></div></div><div class="times"><span id="elapsed">LIVE</span><span id="duration">LIVE</span></div></div>
+</div>
 <div class="controls" aria-label="Player controls">
 <button class="icon-btn" id="loveControl" type="button" aria-label="Love this song" aria-pressed="false" title="Love this song"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
-<button class="icon-btn" id="dislikeControl" type="button" aria-label="Dislike this song" aria-pressed="false" title="Dislike this song"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15V5.5A2.5 2.5 0 0 1 12.5 3h5.2a2 2 0 0 1 2 1.6l1.2 6a2 2 0 0 1-2 2.4H14l.7 4.1a2 2 0 0 1-2.4 2.9L10 15Z"/><path d="M6 3H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+
+<!-- SLEEP TIMER: replaces dislike -->
+<div class="timer-wrap" id="timerWrap">
+<button class="icon-btn" id="timerControl" type="button" aria-label="Sleep timer" aria-expanded="false" aria-controls="timerMenu" title="Sleep timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l3 2M9 2h6M12 2v4M18 7l2-2"/></svg></button>
+<span class="timer-count" id="timerCount" hidden></span>
+<div class="timer-menu" id="timerMenu">
+<div class="timer-heading">Sleep Timer</div>
+<button class="timer-option" type="button" data-minutes="15">15 minutes</button>
+<button class="timer-option" type="button" data-minutes="30">30 minutes</button>
+<button class="timer-option" type="button" data-minutes="45">45 minutes</button>
+<button class="timer-option" type="button" data-minutes="60">60 minutes</button>
+<button class="timer-option" type="button" data-minutes="90">90 minutes</button>
+<button class="timer-option cancel" id="timerCancel" type="button">Cancel timer</button>
+</div>
+</div>
+
 <button class="play" id="play" type="button" aria-label="Play live radio"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
 <button class="icon-btn" id="requestControl" type="button" aria-label="Request a song" title="Request a song"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M9 9l12-2"/></svg></button>
 <button class="icon-btn" id="shareControl" type="button" aria-label="Share radio" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
@@ -255,6 +282,115 @@ audio.addEventListener('pause',setPlayState);
 audio.addEventListener('playing',()=>setStatus('You are listening live'));
 audio.addEventListener('waiting',()=>setStatus('Buffering live radio…'));
 audio.addEventListener('error',()=>setStatus('Stream unavailable. Please try again later.'));
+
+/* SLEEP TIMER */
+let sleepUntil=0;
+let sleepTimeout=null;
+let sleepMinutes=0;
+
+const timerControl=$('timerControl');
+const timerMenu=$('timerMenu');
+const timerWrap=$('timerWrap');
+const timerCount=$('timerCount');
+
+function closeTimerMenu(){
+ timerMenu.classList.remove('open');
+ timerControl.setAttribute('aria-expanded','false');
+}
+
+function updateSleepDisplay(){
+ if(!sleepUntil){
+  timerCount.hidden=true;
+  timerCount.textContent='';
+  timerControl.classList.remove('active-timer');
+  timerControl.title='Sleep timer';
+  timerControl.setAttribute('aria-label','Sleep timer');
+  return;
+ }
+
+ const remaining=Math.max(0,Math.ceil((sleepUntil-Date.now())/1000));
+
+ if(remaining<=0){
+  finishSleepTimer();
+  return;
+ }
+
+ const minutes=Math.floor(remaining/60);
+ const seconds=String(remaining%60).padStart(2,'0');
+
+ timerCount.textContent=minutes+':'+seconds;
+ timerCount.hidden=false;
+ timerControl.classList.add('active-timer');
+ timerControl.title='Sleep timer: '+minutes+':'+seconds;
+ timerControl.setAttribute('aria-label','Sleep timer, '+minutes+' minutes '+seconds+' seconds remaining');
+
+ timerMenu.querySelectorAll('[data-minutes]').forEach(button=>{
+  button.classList.toggle('selected',Number(button.dataset.minutes)===sleepMinutes);
+ });
+}
+
+function cancelSleepTimer(){
+ clearTimeout(sleepTimeout);
+ sleepTimeout=null;
+ sleepUntil=0;
+ sleepMinutes=0;
+ updateSleepDisplay();
+ timerMenu.querySelectorAll('[data-minutes]').forEach(button=>{
+  button.classList.remove('selected');
+ });
+ closeTimerMenu();
+}
+
+function finishSleepTimer(){
+ if(!sleepUntil)return;
+ cancelSleepTimer();
+ audio.pause();
+ setStatus('Sleep timer ended. Radio paused.');
+}
+
+function setSleepTimer(minutes){
+ clearTimeout(sleepTimeout);
+ sleepMinutes=minutes;
+ sleepUntil=Date.now()+minutes*60*1000;
+
+ sleepTimeout=setTimeout(finishSleepTimer,minutes*60*1000);
+
+ updateSleepDisplay();
+ closeTimerMenu();
+ setStatus('Sleep timer set for '+minutes+' minutes.');
+}
+
+timerControl.addEventListener('click',()=>{
+ const isOpen=timerMenu.classList.toggle('open');
+ timerControl.setAttribute('aria-expanded',String(isOpen));
+});
+
+timerMenu.querySelectorAll('[data-minutes]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  setSleepTimer(Number(button.dataset.minutes));
+ });
+});
+
+$('timerCancel').addEventListener('click',()=>{
+ cancelSleepTimer();
+ setStatus('Sleep timer cancelled.');
+});
+
+document.addEventListener('click',event=>{
+ if(!timerWrap.contains(event.target)){closeTimerMenu();}
+});
+
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){closeTimerMenu();}
+});
+
+/* Check the actual deadline after backgrounding or screen lock. */
+setInterval(updateSleepDisplay,1000);
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){updateSleepDisplay();}
+});
+window.addEventListener('pageshow',updateSleepDisplay);
+
 /* SHARE */
 async function share(){
  const url=location.href;
@@ -265,21 +401,19 @@ async function share(){
  }catch(error){if(error.name!=='AbortError'){setStatus('Unable to share right now');}}
 }
 $('shareControl').addEventListener('click',share);
-/* LOVE / DISLIKE */
+
+/* LOVE */
 let reaction='';
 function setReaction(next){
  reaction=reaction===next?'':next;
- const love=$('loveControl');const dislike=$('dislikeControl');
+ const love=$('loveControl');
  love.classList.toggle('active-love',reaction==='love');
- dislike.classList.toggle('active-dislike',reaction==='dislike');
  love.setAttribute('aria-pressed',String(reaction==='love'));
- dislike.setAttribute('aria-pressed',String(reaction==='dislike'));
  if(reaction==='love'){setStatus('You liked this song');}
- else if(reaction==='dislike'){setStatus('You disliked this song');}
  else{setStatus(audio.paused?'Press Play to listen live':'You are listening live');}
 }
 $('loveControl').addEventListener('click',()=>setReaction('love'));
-$('dislikeControl').addEventListener('click',()=>setReaction('dislike'));
+
 /* KEYBOARD VIEWPORT FIX */
 const requestOverlay=$('requestOverlay');
 function updateRequestViewport(){
@@ -367,8 +501,8 @@ async function update(){
    if('mediaSession' in navigator&&'MediaMetadata' in window){
     navigator.mediaSession.metadata=new MediaMetadata({title:song.title||song.text||'NodirBest Radio',artist:song.artist||'Live Radio',album:song.album||'NodirBest Radio',artwork:song.art?[{src:song.art,sizes:'512x512',type:'image/jpeg'}]:[]});
    }
-   reaction='';$('loveControl').classList.remove('active-love');$('dislikeControl').classList.remove('active-dislike');
-   $('loveControl').setAttribute('aria-pressed','false');$('dislikeControl').setAttribute('aria-pressed','false');
+   reaction='';$('loveControl').classList.remove('active-love');
+   $('loveControl').setAttribute('aria-pressed','false');
   }
   songStart=Number(now.played_at)||0;songDuration=Number(now.duration)||0;tick();
  }catch(error){console.warn('NodirBest Radio metadata unavailable:',error);}
